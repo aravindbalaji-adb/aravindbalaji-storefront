@@ -176,6 +176,14 @@ export default async function decorate(block) {
     undo: undo === 'true',
 
     slots: {
+      Heading: (ctx) => {
+        const shippingMessage = document.createElement('div');
+
+        shippingMessage.className = 'free-shipping-message';
+        shippingMessage.textContent = 'Free shipping on orders over $50';
+
+        ctx.appendChild(shippingMessage);
+      },
       Thumbnail: (ctx) => {
         const { item, defaultImageProps } = ctx;
         const anchorWrapper = document.createElement('a');
