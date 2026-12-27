@@ -34,7 +34,7 @@ export default function createImageMagnifier(image) {
       }
 
       image.addEventListener('click', () => {
-        zoomLevel = zoomLevel === 1 ? 2 : 1;
+        zoomLevel = zoomLevel === 1 ? 1.5 : 1;
 
         image.style.transition = 'transform 0.2s ease';
         image.style.transform = `scale(${zoomLevel})`;
