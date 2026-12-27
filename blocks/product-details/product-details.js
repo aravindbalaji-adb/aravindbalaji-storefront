@@ -33,6 +33,7 @@ import { rootLink, fetchPlaceholders } from '../../scripts/commerce.js';
 import { IMAGES_SIZES } from '../../scripts/initializers/pdp.js';
 import '../../scripts/initializers/cart.js';
 import '../../scripts/initializers/wishlist.js';
+import createImageMagnifier from './product-image-magnifier.js';
 
 // Function to update the Add to Cart button text and its accessible name
 function updateAddToCartButtonText(addToCartInstance, inCart, labels, productName) {
@@ -135,10 +136,43 @@ export default async function decorate(block) {
       }
     },
 
+    // CarouselMainImage: (ctx) => {
+    //   if (ctx.mediaType === 'image') {
+    //     tryRenderAemAssetsImage(ctx, {
+    //       ...imageSlotConfig(ctx),
+    //     });
+    //   }
+    // },
+
+     //Custom Slot
     CarouselMainImage: (ctx) => {
-      if (ctx.mediaType === 'image') {
-        tryRenderAemAssetsImage(ctx, {
-          ...imageSlotConfig(ctx),
+      if (ctx.mediaType !== 'image') return;
+
+      const wrapper = document.createElement('span');
+      wrapper.className = 'product-image-magnifier-wrapper';
+
+      tryRenderAemAssetsImage(ctx, {
+        ...imageSlotConfig(ctx),
+        wrapper,  
+      });
+
+      const image = wrapper.querySelector('img');
+
+      if (image) {
+        createImageMagnifier(image);
+      } else {
+        const observer = new MutationObserver(() => {
+          const renderedImage = wrapper.querySelector('img');
+
+          if (renderedImage) {
+            createImageMagnifier(renderedImage);
+            observer.disconnect();
+          }
+        });
+
+        observer.observe(wrapper, {
+          childList: true,
+          subtree: true,
         });
       }
     },
@@ -185,7 +219,7 @@ export default async function decorate(block) {
       gap: 'small',
       loop: false,
       videos: true, // Display videos if available
-      zoom: true,
+      // zoom: true,
       imageParams: {
         ...IMAGES_SIZES,
       },
