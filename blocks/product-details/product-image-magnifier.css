@@ -2,11 +2,39 @@
   position: relative;
 }
 
+.product-image-magnifier-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.product-image-magnifier-wrapper img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.product-image-magnifier-wrapper.is-preview {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 65rem;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #000;
+}
+
 .product-image-magnifier__lens {
   position: absolute;
   display: none;
-  width: 160px;
-  height: 140px;
+  width: 135px;
+  height: 137px;
   min-width: 0;
   min-height: 0;
   max-width: none;
@@ -14,13 +42,20 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  background-color: rgb(30 100 200 / 15%);
-  border: 1px solid rgb(30 100 200 / 35%);
+  background-color: transparent;
+  background-image: radial-gradient(circle,
+      rgb(145 190 245 / 71%) 0.7px,
+      transparent 0.9px);
+  background-size: 2.5px 2.5px;
   border-radius: 0;
   transform: none;
   flex: none;
   pointer-events: none;
   z-index: 10;
+}
+
+.product-image-magnifier__lens--visible {
+  display: block;
 }
 
 .product-image-magnifier__preview {
@@ -36,10 +71,6 @@
   z-index: 99999;
 }
 
-.product-image-magnifier__lens--visible {
-  display: block
-}
-
 .product-image-magnifier__preview--visible {
   display: block;
 }
@@ -49,9 +80,6 @@
 
   .product-image-magnifier__lens,
   .product-image-magnifier__preview {
-    display: none
+    display: none;
   }
 }
-
-
-

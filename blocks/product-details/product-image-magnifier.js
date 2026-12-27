@@ -2,10 +2,8 @@ const hoverMedia = window.matchMedia(
   '(hover: hover) and (pointer: fine)',
 );
 
-
 const LENS_WIDTH = 160;
 const LENS_HEIGHT = 140;
-
 
 export default function createImageMagnifier(image) {
   try {
@@ -14,9 +12,79 @@ export default function createImageMagnifier(image) {
     const wrapper = image.parentElement;
     if (!wrapper) return;
 
+    const overlay = document.querySelector(
+      '.pdp-overlay[role="dialog"]',
+    );
+
+    if (overlay) {
+      const previewWrapper = image.closest(
+        '.product-image-magnifier-wrapper',
+      );
+
+      image.dataset.magnifierInitialized = 'true';
+
+      let zoomLevel = 1;
+
+      image.style.cursor = 'zoom-in';
+      image.style.transformOrigin = 'center center';
+      image.style.transition = 'transform 0.2s ease';
+
+      if (previewWrapper) {
+        previewWrapper.classList.add('is-preview');
+      }
+
+      image.addEventListener('click', () => {
+        zoomLevel = zoomLevel === 1 ? 2 : 1;
+
+        image.style.transition = 'transform 0.2s ease';
+        image.style.transform = `scale(${zoomLevel})`;
+        image.style.cursor = zoomLevel > 1 ? 'zoom-out' : 'zoom-in';
+
+        if (zoomLevel === 1) {
+          image.style.transform = 'scale(1)';
+        }
+      });
+
+      image.addEventListener('mousemove', (event) => {
+        if (zoomLevel === 1 || !previewWrapper) return;
+
+        const rect = previewWrapper.getBoundingClientRect();
+
+        const mouseX = (event.clientX - rect.left) / rect.width;
+        const mouseY = (event.clientY - rect.top) / rect.height;
+
+        const scale = zoomLevel;
+
+        const imageWidth = image.offsetWidth;
+        const imageHeight = image.offsetHeight;
+
+        const maxX = (imageWidth * scale - rect.width) / 2;
+        const maxY = (imageHeight * scale - rect.height) / 2;
+
+        const moveX = maxX * (0.5 - mouseX) * 2;
+        const moveY = maxY * (0.5 - mouseY) * 2;
+
+        const x = Math.max(-maxX, Math.min(maxX, moveX));
+        const y = Math.max(-maxY, Math.min(maxY, moveY));
+
+        image.style.transition = 'none';
+        image.style.transform =
+          `translate(${x}px, ${y}px) scale(${scale})`;
+      });
+
+      image.addEventListener('mouseleave', () => {
+        if (zoomLevel === 1) {
+          image.style.transform = 'scale(1)';
+        }
+      });
+
+      return;
+    }
+
     if (image.closest('[role="dialog"]')) return;
 
     image.dataset.magnifierInitialized = 'true';
+
     wrapper.classList.add('product-image-magnifier');
 
     const lens = document.createElement('div');
@@ -28,21 +96,16 @@ export default function createImageMagnifier(image) {
     preview.setAttribute('aria-hidden', 'true');
 
     wrapper.appendChild(lens);
-
     document.body.appendChild(preview);
 
     const hideMagnifier = () => {
-      try {
-        lens.classList.remove(
-          'product-image-magnifier__lens--visible',
-        );
+      lens.classList.remove(
+        'product-image-magnifier__lens--visible',
+      );
 
-        preview.classList.remove(
-          'product-image-magnifier__preview--visible',
-        );
-      } catch (error) {
-        console.error('Error hiding product image magnifier:', error);
-      }
+      preview.classList.remove(
+        'product-image-magnifier__preview--visible',
+      );
     };
 
     const moveMagnifier = (event) => {
@@ -82,9 +145,6 @@ export default function createImageMagnifier(image) {
         const offsetX = rect.left - wrapperRect.left;
         const offsetY = rect.top - wrapperRect.top;
 
-        lens.style.setProperty('width', `${lensWidth}px`, 'important');
-        lens.style.setProperty('height', `${lensHeight}px`, 'important');
-
         lens.style.left = `${offsetX + lensX}px`;
         lens.style.top = `${offsetY + lensY}px`;
 
@@ -105,22 +165,21 @@ export default function createImageMagnifier(image) {
         }
 
         const previewWidth = rightRect.width;
-
         const previewHeight = rect.height;
-
-        const previewLeft = rightRect.left;
-        const previewTop = rect.top;
 
         preview.style.width = `${previewWidth}px`;
         preview.style.height = `${previewHeight}px`;
-        preview.style.left = `${previewLeft}px`;
-        preview.style.top = `${previewTop}px`;
+        preview.style.left = `${rightRect.left}px`;
+        preview.style.top = `${rect.top}px`;
 
         const zoomWidth = previewWidth * (rect.width / lensWidth);
         const zoomHeight = previewHeight * (rect.height / lensHeight);
 
-        preview.style.backgroundImage = `url("${image.currentSrc || image.src}")`;
-        preview.style.backgroundSize = `${zoomWidth}px ${zoomHeight}px`;
+        preview.style.backgroundImage =
+          `url("${image.currentSrc || image.src}")`;
+
+        preview.style.backgroundSize =
+          `${zoomWidth}px ${zoomHeight}px`;
 
         const xPercent = rect.width > lensWidth
           ? (lensX / (rect.width - lensWidth)) * 100
@@ -130,7 +189,8 @@ export default function createImageMagnifier(image) {
           ? (lensY / (rect.height - lensHeight)) * 100
           : 0;
 
-        preview.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
+        preview.style.backgroundPosition =
+          `${xPercent}% ${yPercent}%`;
 
         lens.classList.add(
           'product-image-magnifier__lens--visible',
