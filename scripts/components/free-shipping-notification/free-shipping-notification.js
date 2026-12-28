@@ -28,7 +28,6 @@ export async function createFreeShippingMessage() {
 
       <div class="free-shipping-message__skeleton-content">
         <div class="free-shipping-message__skeleton-title"></div>
-        <div class="free-shipping-message__skeleton-progress"></div>
       </div>
     </div>
 
@@ -59,9 +58,6 @@ export async function createFreeShippingMessage() {
       </div>
     </div>
 
-    <span class="free-shipping-message__check" aria-hidden="true">
-      ✓
-    </span>
   `;
 
   return shippingMessage;
@@ -125,7 +121,37 @@ export function updateFreeShippingMessage(element, cartData) {
 
   element.classList.toggle('is-success', isEligible);
   element.classList.toggle('is-warning', !isEligible);
+  let checkIcon = element.querySelector('.free-shipping-message__check');
 
+  if (isEligible) {
+    if (!checkIcon) {
+      checkIcon = document.createElement('span');
+      checkIcon.className = 'free-shipping-message__check';
+      checkIcon.setAttribute('aria-hidden', 'true');
+
+      checkIcon.innerHTML = `
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M5 12L10 17L19 7"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    `;
+
+      element.appendChild(checkIcon);
+    }
+  } else {
+    checkIcon?.remove();
+  }
   element.classList.remove('is-loading');
   element.setAttribute('aria-busy', 'false');
 }

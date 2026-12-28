@@ -66,17 +66,21 @@
 }
 
 .free-shipping-message__check {
-  display: none;
+ display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--spacing-big);
-  height: var(--spacing-big);
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--color-positive-800);
   color: var(--color-neutral-50);
-  font: var(--type-body-1-strong-font);
 }
+.free-shipping-message__check svg {
+  width: 17px;
+  height: 17px;
+}
+
 
 .free-shipping-message.is-warning {
   background-color: var(--color-warning-200);
@@ -208,3 +212,4 @@
     min-width: 160px;
   }
 }
+

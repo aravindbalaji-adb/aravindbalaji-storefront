@@ -145,7 +145,7 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 
 /* brand */
 header nav .nav-brand {
-  min-width: 128px;
+  min-width: 200px;
 }
 
 header nav .nav-brand a {
@@ -164,7 +164,7 @@ li.nav-drop img {
 }
 
 header nav .nav-brand img {
-  width: 128px;
+  min-width: 200px;
   height: auto;
 }
 
@@ -228,8 +228,7 @@ header nav .nav-sections ul>li:empty {
 
   header nav .nav-sections .default-content-wrapper>ul>li,
   header nav .nav-sections .nav-drop {
-    border-radius: 4px;
-    padding: 0 var(--spacing-small);
+    /* padding: var(--spacing-xxsmall); */
   }
 
   header nav .nav-sections .default-content-wrapper>ul>li a {
@@ -305,8 +304,11 @@ header nav .nav-sections ul>li:empty {
 
   header nav .nav-sections .default-content-wrapper>ul>li:hover,
   header nav .nav-sections .nav-drop[aria-expanded='true'] {
-    background-color: var(--color-neutral-200);
+    border-bottom: 2px solid #eb1000;
+    cursor: pointer
   }
+
+  
 }
 
 /* tools */
@@ -920,8 +922,9 @@ body:has(.seller-assisted-buying-banner) {
 }
 
 
-:root[data-theme='dark'] header nav .nav-tools
-:is(.nav-search-button, .nav-wishlist-button, .nav-cart-button) {
+:root[data-theme='dark'] header nav .nav-tools .nav-search-button,
+:root[data-theme='dark'] header nav .nav-tools .nav-wishlist-button,
+:root[data-theme='dark'] header nav .nav-tools .nav-cart-button {
   filter: invert(1);
 }
 
@@ -930,6 +933,28 @@ body:has(.seller-assisted-buying-banner) {
 }
 
 @media (max-width: 900px) {
+  header nav .nav-sections .default-content-wrapper > ul > li {
+    position: relative;
+    cursor: pointer;
+    border-bottom: none;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #eb1000;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li:hover::after,
+  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true']::after {
+    opacity: 1;
+  }
   .seller-assisted-buying-banner {
     gap: var(--spacing-xsmall);
     padding: var(--spacing-small) var(--spacing-medium);
