@@ -463,39 +463,14 @@ export const renderCartGiftOptions = (ctx) => {
  */
 export const renderOrderSummary = async (container) => renderContainer(
   CONTAINERS.ORDER_SUMMARY,
-  async () => {
-    const orderSummary = document.createElement('div');
-
-    // Render the existing Order Summary
-    const result = await CartProvider.render(OrderSummary, {
-      slots: {
-        EstimateShipping: renderEstimateShipping,
-        Coupons: renderCartCoupons,
-        GiftCards: renderGiftCards,
-      },
-    })(orderSummary);
-
-    // Create shipping message
-    const shippingMessage = document.createElement('div');
-    shippingMessage.className = 'free-shipping-message';
-    shippingMessage.textContent = 'Free shipping on orders over $50';
-
-    // Insert message after Order Summary heading
-    const heading = orderSummary.querySelector(
-      '.cart-order-summary__heading',
-    );
-
-    if (heading) {
-      heading.insertAdjacentElement('afterend', shippingMessage);
-    } else {
-      orderSummary.prepend(shippingMessage);
-    }
-
-    container.appendChild(orderSummary);
-
-    return result;
-  },
-);
+  async () => CartProvider.render(OrderSummary, {
+    slots: {
+      EstimateShipping: renderEstimateShipping,
+      Coupons: renderCartCoupons,
+      GiftCards: renderGiftCards,
+    },
+  })(container)
+)
 
 /**
  * Renders cart summary list with custom heading, thumbnail and gift options slots

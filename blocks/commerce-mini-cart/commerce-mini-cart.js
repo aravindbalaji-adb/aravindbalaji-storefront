@@ -23,6 +23,7 @@ import {
   getProductLink,
   renderCartItemPromotions,
 } from '../../scripts/commerce.js';
+import { createFreeShippingMessage, updateFreeShippingMessage } from '../../scripts/components/free-shipping-notification/free-shipping-notification.js';
 
 export default async function decorate(block) {
   const {
@@ -32,6 +33,7 @@ export default async function decorate(block) {
     'enable-updating-product': enableUpdatingProduct = 'false',
     'undo-remove-item': undo = 'false',
   } = readBlockConfig(block);
+  let shippingMessageElement = null;
 
   // Get translations for custom messages
   const placeholders = await fetchPlaceholders();
@@ -176,13 +178,9 @@ export default async function decorate(block) {
     undo: undo === 'true',
 
     slots: {
-      Heading: (ctx) => {
-        const shippingMessage = document.createElement('div');
-
-        shippingMessage.className = 'free-shipping-message';
-        shippingMessage.textContent = 'Free shipping on orders over $50';
-
-        ctx.appendChild(shippingMessage);
+      Heading: async (ctx) => {
+        shippingMessageElement = await createFreeShippingMessage();
+        ctx.appendChild(shippingMessageElement);
       },
       Thumbnail: (ctx) => {
         const { item, defaultImageProps } = ctx;
@@ -228,6 +226,14 @@ export default async function decorate(block) {
       },
     },
   })(block);
+
+  events.on(
+    'cart/data',
+    (cartData) => {
+      updateFreeShippingMessage(shippingMessageElement, cartData);
+    },
+    { eager: true },
+  );
 
   // Find the products container and add the message div at the top
   const productsContainer = block.querySelector('.cart-mini-cart__products');
