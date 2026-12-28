@@ -164,8 +164,9 @@ li.nav-drop img {
 }
 
 header nav .nav-brand img {
-  min-width: 200px;
-  height: auto;
+  width: 200px;
+  height: 26px;
+  object-fit: contain;
 }
 
 /* sections */
@@ -308,7 +309,7 @@ header nav .nav-sections ul>li:empty {
     cursor: pointer
   }
 
-  
+
 }
 
 /* tools */
@@ -933,13 +934,13 @@ body:has(.seller-assisted-buying-banner) {
 }
 
 @media (max-width: 900px) {
-  header nav .nav-sections .default-content-wrapper > ul > li {
+  header nav .nav-sections .default-content-wrapper>ul>li {
     position: relative;
     cursor: pointer;
     border-bottom: none;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li::after {
+  header nav .nav-sections .default-content-wrapper>ul>li::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -951,10 +952,11 @@ body:has(.seller-assisted-buying-banner) {
     pointer-events: none;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li:hover::after,
-  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true']::after {
+  header nav .nav-sections .default-content-wrapper>ul>li:hover::after,
+  header nav .nav-sections .default-content-wrapper>ul>li[aria-expanded='true']::after {
     opacity: 1;
   }
+
   .seller-assisted-buying-banner {
     gap: var(--spacing-xsmall);
     padding: var(--spacing-small) var(--spacing-medium);

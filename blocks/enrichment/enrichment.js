@@ -37,7 +37,19 @@ export default async function decorate(block) {
       filters.positions = position;
     }
 
-    const index = await fetchIndex('enrichment/enrichment');
+    let index;
+
+    try {
+      index = await fetchIndex('enrichment/enrichment');
+    } catch (error) {
+      console.warn('Enrichment index unavailable:', error.message);
+      return;
+    }
+
+    if (!index || !Array.isArray(index.data)) {
+      console.warn('Enrichment index contains no valid data');
+      return;
+    }
     const matchingFragments = index.data
       .filter((fragment) => Object.keys(filters).every((filterKey) => {
         const values = JSON.parse(fragment[filterKey]);

@@ -11,6 +11,9 @@
  */
 
 /* stylelint-disable no-empty-source */
+@import url("./component/product-list.css");
+
+
 :root,
 .dropin-design {
   color-scheme: light;
@@ -232,7 +235,7 @@
   /* Additional Tokens */
   --background-color: var(--color-neutral-50);
   --nav-height: 6.4rem;
-  --surface:#000
+  --surface:#000;
 
 }
 
@@ -303,7 +306,7 @@
 
   /* Background */
   --background-color: var(--color-neutral-50);
-  --surface:#fff
+  --surface:#fff;
 }
 
 /* ==========================================
