@@ -1,6 +1,6 @@
 import { loadCSS } from '../../aem.js';
 
-const FREE_SHIPPING_THRESHOLD = 50;
+export const FREE_SHIPPING_THRESHOLD = 50;
 
 const freeShippingMessages = {
   notEligible: `Free shipping on orders over $${FREE_SHIPPING_THRESHOLD}`,
@@ -70,17 +70,11 @@ export async function createFreeShippingMessage() {
 export function updateFreeShippingMessage(element, cartData) {
   if (!element) return;
 
-  const subtotalValue = cartData?.subtotal?.excludingTax?.value;
+  const subtotal = cartData?.subtotal?.excludingTax?.value;
 
-  if (subtotalValue === undefined || subtotalValue === null) {
-    return;
-  }
+  if (subtotal == null || !Number.isFinite(Number(subtotal))) return;
 
-  const subtotal = Number(subtotalValue);
-
-  if (!Number.isFinite(subtotal)) return;
-
-  const cartTotal = Math.max(0, subtotal);
+  const cartTotal = Math.max(0, Number(subtotal));
 
   const isEligible = cartTotal > FREE_SHIPPING_THRESHOLD;
 
