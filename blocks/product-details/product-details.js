@@ -148,7 +148,7 @@ export default async function decorate(block) {
     CarouselMainImage: (ctx) => {
       if (ctx.mediaType !== 'image') return;
 
-      const wrapper = document.createElement('span');
+      const wrapper = document.createElement('div');
       wrapper.className = 'product-image-magnifier-wrapper';
 
       tryRenderAemAssetsImage(ctx, {

@@ -40,6 +40,8 @@ export default function createImageMagnifier(image) {
         image.style.transform = `scale(${zoomLevel})`;
         image.style.cursor = zoomLevel > 1 ? 'zoom-out' : 'zoom-in';
 
+        previewWrapper.classList.toggle('is-zoomed-in', zoomLevel > 1);
+
         if (zoomLevel === 1) {
           image.style.transform = 'scale(1)';
         }
@@ -48,28 +50,46 @@ export default function createImageMagnifier(image) {
       image.addEventListener('mousemove', (event) => {
         if (zoomLevel === 1 || !previewWrapper) return;
 
-        const rect = previewWrapper.getBoundingClientRect();
+        const rect = image.getBoundingClientRect();
 
-        const mouseX = (event.clientX - rect.left) / rect.width;
-        const mouseY = (event.clientY - rect.top) / rect.height;
-
-        const scale = zoomLevel;
-
+        // Use original image dimensions, excluding CSS transform
         const imageWidth = image.offsetWidth;
         const imageHeight = image.offsetHeight;
+        
 
-        const maxX = (imageWidth * scale - rect.width) / 2;
-        const maxY = (imageHeight * scale - rect.height) / 2;
+        if (!imageWidth || !imageHeight) return;
 
-        const moveX = maxX * (0.5 - mouseX) * 2;
-        const moveY = maxY * (0.5 - mouseY) * 2;
+        // Calculate image's untransformed position
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
 
-        const x = Math.max(-maxX, Math.min(maxX, moveX));
-        const y = Math.max(-maxY, Math.min(maxY, moveY));
+        const originalLeft = centerX - imageWidth / 2;
+        const originalTop = centerY - imageHeight / 2;
+
+        // Mouse position relative to original image
+        const mouseX = Math.max(
+          0,
+          Math.min(1, (event.clientX - originalLeft) / imageWidth),
+        );
+
+        const mouseY = Math.max(
+          0,
+          Math.min(1, (event.clientY - originalTop) / imageHeight),
+        );
+
+        // Calculate zoom movement based on image dimensions
+        const maxX = (imageWidth * (zoomLevel - 1)) / 2;
+        const maxY = (imageHeight * (zoomLevel - 1)) / 2;
+
+        const moveX = maxX * (1 - 2 * mouseX);
+        const moveY = maxY * (1 - 2 * mouseY);
 
         image.style.transition = 'none';
-        image.style.transform =
-          `translate(${x}px, ${y}px) scale(${scale})`;
+
+        image.style.transform = `
+    translate(${moveX}px, ${moveY}px)
+    scale(${zoomLevel})
+  `;
       });
 
       image.addEventListener('mouseleave', () => {

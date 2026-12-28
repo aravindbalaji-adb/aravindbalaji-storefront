@@ -1,3 +1,12 @@
+[data-slot="CarouselMainImage"]:has(.product-image-magnifier-wrapper.is-preview) {
+  width: 800px;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
 .product-image-magnifier {
   position: relative;
 }
@@ -6,28 +15,6 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-}
-
-.product-image-magnifier-wrapper img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-  cursor: pointer;
-}
-
-.product-image-magnifier-wrapper.is-preview {
-  display: flex;
-  position: relative;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  max-width: 65rem;
-  height: auto;
-  margin: 0 auto;
-  overflow: hidden;
-  background-color: #000;
 }
 
 .product-image-magnifier__lens {
@@ -83,3 +70,4 @@
     display: none;
   }
 }
+
