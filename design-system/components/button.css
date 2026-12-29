@@ -9,13 +9,9 @@ a.dropin-button {
   align-items: center;
   justify-content: center;
   gap: var(--button-icon-gap);
-
   max-width: 100%;
   margin: 0;
-
-  border: var(--button-border-width) solid transparent;
   border-radius: var(--button-border-radius);
-
   font-family: var(--type-base-font-family, system-ui, sans-serif);
   font-weight: var(--button-font-weight);
   line-height: 1.25;
@@ -159,7 +155,7 @@ a.dropin-button.dropin-button--danger:active {
 }
 
 button.dropin-button.dropin-button--small,
-a.dropin-button.dropin-button--small {
+a.dropin-button.dropin-button--small {   
   /* min-height: var(--button-height-sm); */
   padding: var(--button-padding-y-sm) var(--button-padding-x-sm);
   font-size: var(--button-font-size-sm);

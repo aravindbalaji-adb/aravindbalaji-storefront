@@ -487,11 +487,7 @@ body.columns main>.section:empty {
     padding: var(--spacing-large) var(--spacing-big);
   }
 }
-
-.dropin-product-item-card {
-  border: unset;
-}
-
+ 
 @media (min-width: 900px) {
   body.columns main {
     flex-flow: row wrap;
