@@ -272,9 +272,18 @@ export default async function decorate(block) {
       .forEach((navSection) => {
         if (navSection.querySelector('ul')) {
           navSection.classList.add('nav-drop');
-          navSection.setAttribute('role', 'button');
-          navSection.setAttribute('aria-haspopup', 'true');
-          navSection.setAttribute('aria-expanded', 'false');
+          const label = navSection.querySelector(':scope > p');
+
+          if (label) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'nav-drop-trigger';
+            button.setAttribute('aria-haspopup', 'true');
+            button.setAttribute('aria-expanded', 'false');
+            button.textContent = label.textContent.trim();
+
+            label.replaceWith(button);
+          }
         }
         setupSubmenu(navSection);
         navSection.addEventListener('click', (event) => {

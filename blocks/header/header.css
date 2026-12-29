@@ -880,6 +880,9 @@ body:has(.seller-assisted-buying-banner) {
   cursor: not-allowed;
 }
 
+.nav-drop-trigger{
+  all:unset;
+}
 
 .nav-theme-toggle {
   display: inline-flex;
