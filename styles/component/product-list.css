@@ -168,6 +168,14 @@
 .dropin-content-grid{
   overflow:unset;
 }
+
+.dropin-product-item-card
+.special-price-crossed .dropin-price {
+  color: var(--color-neutral-700);
+  text-decoration: line-through;
+  opacity: 1;
+}
+
 @media (min-width: 768px) {
   .dropin-product-item-card {
     padding: var(--spacing-medium);
@@ -185,6 +193,7 @@
     right: 55px;
   }
 }
+
 
 
 
