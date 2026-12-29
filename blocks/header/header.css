@@ -883,6 +883,7 @@ body:has(.seller-assisted-buying-banner) {
 .nav-drop-trigger{
   all:unset;
 }
+
 .nav-theme-toggle {
   display: inline-flex;
   align-items: center;

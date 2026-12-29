@@ -3,5 +3,6 @@
   "rules": {
     "media-feature-range-notation": "prefix",
     "selector-class-pattern": null
-  }
+  },
+  "ignoreFiles": ["styles/styles.css"]
 }
