@@ -1,0 +1,215 @@
+.free-shipping-message {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-xsmall);
+  margin: var(--spacing-xsmall) 0;
+  border: var(--shape-border-width-1) solid transparent;
+  border-radius: var(--shape-border-radius-2);
+  font-family: var(--type-base-font-family);
+  transition: background-color 0.2s ease;
+}
+
+.free-shipping-message__content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xsmall);
+  width: 100%;
+  min-width: 0;
+}
+
+.free-shipping-message__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-xbig);
+  height: var(--spacing-xbig);
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 2rem;
+}
+
+.free-shipping-message__text {
+  font: var(--type-body-2-strong-font);
+  letter-spacing: var(--type-body-2-strong-letter-spacing);
+}
+
+.free-shipping-message__progress-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-xxsmall);
+  width: 100%;
+  min-width: 0;
+}
+
+.free-shipping-message__remaining {
+  font: var(--type-details-caption-1-font);
+  letter-spacing: var(--type-details-caption-1-letter-spacing);
+  text-align: right;
+}
+
+.free-shipping-message__progress {
+  width: 100%;
+  height: var(--spacing-xsmall);
+  overflow: hidden;
+  border-radius: var(--shape-border-radius-3);
+  background-color: var(--color-neutral-400);
+}
+
+.free-shipping-message__progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.free-shipping-message__check {
+ display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-positive-800);
+  color: var(--color-neutral-50);
+}
+.free-shipping-message__check svg {
+  width: 17px;
+  height: 17px;
+}
+
+
+.free-shipping-message.is-warning {
+  background-color: var(--color-warning-200);
+  border-color: var(--color-warning-500);
+  color: var(--color-warning-800);
+}
+
+.free-shipping-message.is-warning .free-shipping-message__icon {
+  background-color: var(--color-warning-500);
+}
+
+.free-shipping-message.is-warning .free-shipping-message__progress-fill {
+  background-color: var(--color-warning-800);
+}
+
+.free-shipping-message.is-success {
+  background-color: var(--color-positive-200);
+  border-color: var(--color-positive-500);
+  color: var(--color-positive-800);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.free-shipping-message.is-success .free-shipping-message__icon {
+  background-color: var(--color-positive-500);
+}
+
+.free-shipping-message.is-success .free-shipping-message__progress-wrapper {
+  display: none;
+}
+
+.free-shipping-message.is-success .free-shipping-message__check {
+  display: flex;
+}
+
+.free-shipping-message.is-loading {
+  background-color: var(--color-neutral-100);
+  border-color: var(--color-neutral-300);
+}
+
+.free-shipping-message.is-loading .free-shipping-message__content,
+.free-shipping-message.is-loading .free-shipping-message__progress-wrapper,
+.free-shipping-message.is-loading .free-shipping-message__check {
+  display: none;
+}
+
+.free-shipping-message__skeleton {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-small);
+  width: 100%;
+}
+
+.free-shipping-message.is-loading .free-shipping-message__skeleton {
+  display: flex;
+}
+
+.free-shipping-message__skeleton-icon {
+  width: var(--spacing-xbig);
+  height: var(--spacing-xbig);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-neutral-300);
+}
+
+.free-shipping-message__skeleton-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xsmall);
+  flex: 1;
+  min-width: 0;
+}
+
+.free-shipping-message__skeleton-title {
+  width: 65%;
+  height: var(--spacing-small);
+  border-radius: var(--shape-border-radius-1);
+  background-color: var(--color-neutral-300);
+}
+
+.free-shipping-message__skeleton-progress {
+  width: 45%;
+  height: var(--spacing-xsmall);
+  border-radius: var(--shape-border-radius-3);
+  background-color: var(--color-neutral-300);
+}
+
+.free-shipping-message:not(.is-loading) .free-shipping-message__skeleton {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .free-shipping-message.is-loading .free-shipping-message__skeleton-icon,
+  .free-shipping-message.is-loading .free-shipping-message__skeleton-title,
+  .free-shipping-message.is-loading .free-shipping-message__skeleton-progress {
+    animation: free-shipping-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes free-shipping-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .free-shipping-message {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-medium);
+  }
+
+  .free-shipping-message__content {
+    flex: 1;
+    width: auto;
+  }
+
+  .free-shipping-message__progress-wrapper {
+    width: 32%;
+    min-width: 160px;
+  }
+}
+

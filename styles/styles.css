@@ -11,41 +11,63 @@
  */
 
 /* stylelint-disable no-empty-source */
-:root, .dropin-design {
-  /* Adobe Commerce Dropin design tokens */
-  --color-brand-300: #6d6d6d;
-  --color-brand-500: #454545;
-  --color-brand-600: #383838;
-  --color-brand-700: #2b2b2b;
+@import url("./component/product-list.css");
+
+
+:root,
+.dropin-design {
+  color-scheme: light;
+
+  /* Brand */
+  --color-brand-300: #a1a1aa;
+  --color-brand-500: #52525b;
+  --color-brand-600: #3f3f46;
+  --color-brand-700: #18181b;
+
+  /* Neutral */
   --color-neutral-50: #fff;
   --color-neutral-100: #fafafa;
-  --color-neutral-200: #f5f5f5;
-  --color-neutral-300: #e8e8e8;
-  --color-neutral-400: #d6d6d6;
-  --color-neutral-500: #b8b8b8;
-  --color-neutral-600: #8f8f8f;
-  --color-neutral-700: #666;
-  --color-neutral-800: #3d3d3d;
-  --color-neutral-900: #292929;
-  --color-positive-200: #eff5ef;
-  --color-positive-500: #7fb078;
-  --color-positive-800: #53824c;
-  --color-informational-200: #eeeffb;
-  --color-informational-500: #6978d9;
-  --color-informational-800: #5d6dd6;
-  --color-warning-200: #fdf3e9;
-  --color-warning-500: #e79f5c;
-  --color-warning-800: #cc7a2e;
-  --color-alert-200: #ffebeb;
-  --color-alert-500: #db7070;
-  --color-alert-800: #c35050;
+  --color-neutral-200: #f4f4f5;
+  --color-neutral-300: #e4e4e7;
+  --color-neutral-400: #d4d4d8;
+  --color-neutral-500: #a1a1aa;
+  --color-neutral-600: #71717a;
+  --color-neutral-700: #52525b;
+  --color-neutral-800: #3f3f46;
+  --color-neutral-900: #18181b;
+
+  /* Positive */
+  --color-positive-200: #dcfce7;
+  --color-positive-500: #16a34a;
+  --color-positive-800: #166534;
+
+  /* Informational */
+  --color-informational-200: #dbeafe;
+  --color-informational-500: #2563eb;
+  --color-informational-800: #1d4ed8;
+
+  /* Warning */
+  --color-warning-200: #fef3c7;
+  --color-warning-500: #d97706;
+  --color-warning-800: #92400e;
+
+  /* Alert */
+  --color-alert-200: #fee2e2;
+  --color-alert-500: #dc2626;
+  --color-alert-800: #991b1b;
+
+  /* Buttons */
   --color-button-active: var(--color-brand-700);
-  --color-button-focus: var(--color-neutral-400);
+  --color-button-focus: #2563eb;
   --color-button-hover: var(--color-brand-600);
   --color-action-button-active: var(--color-neutral-50);
   --color-action-button-hover: var(--color-neutral-300);
-  --color-opacity-16: rgb(255 255 255 / 16%);
-  --color-opacity-24: rgb(255 255 255 / 24%);
+
+  /* Opacity */
+  --color-opacity-16: rgb(0 0 0 / 16%);
+  --color-opacity-24: rgb(0 0 0 / 24%);
+
+  /* Grid */
   --grid-1-columns: 4;
   --grid-1-margins: 0;
   --grid-1-gutters: 16px;
@@ -61,20 +83,26 @@
   --grid-5-columns: 12;
   --grid-5-margins: 0;
   --grid-5-gutters: 24px;
-  --shape-border-radius-1: 3px;
+
+  /* Shapes */
+  --shape-border-radius-1: 6px;
   --shape-border-radius-2: 8px;
-  --shape-border-radius-3: 24px;
+  --shape-border-radius-3: 12px;
   --shape-border-width-1: 1px;
   --shape-border-width-2: 1.5px;
   --shape-border-width-3: 2px;
   --shape-border-width-4: 4px;
-  --shape-shadow-1: 0 0 16px 0 rgb(0 0 0 / 16%);
-  --shape-shadow-2: 0 2px 16px 0 rgb(0 0 0 / 16%);
-  --shape-shadow-3: 0 2px 3px 0 rgb(0 0 0 / 16%);
+  --shape-shadow-1: 0 1px 2px rgb(0 0 0 / 5%);
+  --shape-shadow-2: 0 4px 6px rgb(0 0 0 / 8%);
+  --shape-shadow-3: 0 10px 15px rgb(0 0 0 / 10%);
+
+  /* Icon Stroke */
   --shape-icon-stroke-1: 1px;
   --shape-icon-stroke-2: 1.5px;
   --shape-icon-stroke-3: 2px;
   --shape-icon-stroke-4: 4px;
+
+  /* Spacing */
   --spacing-xxsmall: 4px;
   --spacing-xsmall: 8px;
   --spacing-small: 16px;
@@ -88,46 +116,209 @@
   --spacing-huge: 120px;
   --spacing-xhuge: 144px;
   --spacing-xxhuge: 192px;
-  --type-base-font-family: adobe-clean, roboto, roboto-fallback, system-ui, sans-serif;
-  --type-display-1-font: normal normal 300 6rem/7.2rem var(--type-base-font-family);
-  --type-display-1-letter-spacing: 0.04em;
-  --type-display-2-font: normal normal 300 4.8rem/5.6rem var(--type-base-font-family);
-  --type-display-2-letter-spacing: 0.04em;
-  --type-display-3-font: normal normal 300 3.4rem/4rem var(--type-base-font-family);
-  --type-display-3-letter-spacing: 0.04em;
-  --type-headline-1-font: normal normal 400 2.4rem/3.2rem var(--type-base-font-family);
-  --type-headline-1-letter-spacing: 0.04em;
-  --type-headline-2-default-font: normal normal 300 2rem/2.4rem var(--type-base-font-family);
-  --type-headline-2-default-letter-spacing: 0.04em;
-  --type-headline-2-strong-font: normal normal 700 2rem/2.4rem var(--type-base-font-family);
-  --type-headline-2-strong-letter-spacing: 0.04em;
-  --type-body-1-default-font: normal normal 300 1.6rem/2.4rem var(--type-base-font-family);
-  --type-body-1-default-letter-spacing: 0.04em;
-  --type-body-1-strong-font: normal normal 700 1.6rem/2.4rem var(--type-base-font-family);
-  --type-body-1-strong-letter-spacing: 0.04em;
-  --type-body-1-emphasized-font: normal normal 700 1.6rem/2.4rem var(--type-base-font-family);
-  --type-body-1-emphasized-letter-spacing: 0.04em;
-  --type-body-2-default-font: normal normal 300 1.4rem/2rem var(--type-base-font-family);
-  --type-body-2-default-letter-spacing: 0.04em;
-  --type-body-2-strong-font: normal normal 700 1.4rem/2rem var(--type-base-font-family);
-  --type-body-2-strong-letter-spacing: 0.04em;
-  --type-body-2-emphasized-font: normal normal 700 1.4rem/2rem var(--type-base-font-family);
-  --type-body-2-emphasized-letter-spacing: 0.04em;
-  --type-button-1-font: normal normal 400 2rem/2.6rem var(--type-base-font-family);
-  --type-button-1-letter-spacing: 0.08em;
-  --type-button-2-font: normal normal 400 1.6rem/2.4rem var(--type-base-font-family);
-  --type-button-2-letter-spacing: 0.08em;
-  --type-details-caption-1-font: normal normal 400 1.2rem/1.6rem var(--type-base-font-family);
-  --type-details-caption-1-letter-spacing: 0.08em;
-  --type-details-caption-2-font: normal normal 300 1.2rem/1.6rem var(--type-base-font-family);
-  --type-details-caption-2-letter-spacing: 0.08em;
-  --type-details-overline-font: normal normal 400 1.2rem/2rem var(--type-base-font-family);
-  --type-details-overline-letter-spacing: 0.16em;
 
-  /* Additional tokens */
-  --type-fixed-font-family: adobe-clean, "Roboto Mono", menlo, consolas, "Liberation Mono", monospace, system-ui, sans-serif;
+  /* Font Families */
+  --type-base-font-family:
+    adobe-clean,
+    roboto,
+    roboto-fallback,
+    system-ui,
+    sans-serif;
+  --type-fixed-font-family:
+    adobe-clean,
+    "Roboto Mono",
+    menlo,
+    consolas,
+    "Liberation Mono",
+    monospace,
+    system-ui,
+    sans-serif;
+
+  /* Display Typography */
+  --type-display-1-font:
+    normal normal 400 6rem/7.2rem var(--type-base-font-family);
+  --type-display-1-letter-spacing: -0.025em;
+  --type-display-2-font:
+    normal normal 400 4.8rem/5.6rem var(--type-base-font-family);
+  --type-display-2-letter-spacing: -0.025em;
+  --type-display-3-font:
+    normal normal 500 3.4rem/4rem var(--type-base-font-family);
+  --type-display-3-letter-spacing: -0.02em;
+
+  /* Headlines */
+  --type-headline-1-font:
+    normal normal 600 2.4rem/3.2rem var(--type-base-font-family);
+  --type-headline-1-letter-spacing: -0.025em;
+  --type-headline-2-default-font:
+    normal normal 500 2rem/2.4rem var(--type-base-font-family);
+  --type-headline-2-default-letter-spacing: -0.02em;
+  --type-headline-2-strong-font:
+    normal normal 600 2rem/2.4rem var(--type-base-font-family);
+  --type-headline-2-strong-letter-spacing: -0.02em;
+
+  /* Body */
+  --type-body-1-default-font:
+    normal normal 400 1.6rem/2.4rem var(--type-base-font-family);
+  --type-body-1-default-letter-spacing: 0;
+  --type-body-1-strong-font:
+    normal normal 600 1.6rem/2.4rem var(--type-base-font-family);
+  --type-body-1-strong-letter-spacing: 0;
+  --type-body-1-emphasized-font:
+    normal normal 600 1.6rem/2.4rem var(--type-base-font-family);
+  --type-body-1-emphasized-letter-spacing: 0;
+  --type-body-2-default-font:
+    normal normal 400 1.4rem/2rem var(--type-base-font-family);
+  --type-body-2-default-letter-spacing: 0;
+  --type-body-2-strong-font:
+    normal normal 600 1.4rem/2rem var(--type-base-font-family);
+  --type-body-2-strong-letter-spacing: 0;
+  --type-body-2-emphasized-font:
+    normal normal 600 1.4rem/2rem var(--type-base-font-family);
+  --type-body-2-emphasized-letter-spacing: 0;
+
+  /* Buttons Typography */
+  --type-button-1-font:
+    normal normal 600 2rem/2.6rem var(--type-base-font-family);
+  --type-button-1-letter-spacing: 0.01em;
+  --type-button-2-font:
+    normal normal 600 1.6rem/2.4rem var(--type-base-font-family);
+  --type-button-2-letter-spacing: 0.01em;
+
+  /* Details Typography */
+  --type-details-caption-1-font:
+    normal normal 500 1.2rem/1.6rem var(--type-base-font-family);
+  --type-details-caption-1-letter-spacing: 0.02em;
+  --type-details-caption-2-font:
+    normal normal 400 1.2rem/1.6rem var(--type-base-font-family);
+  --type-details-caption-2-letter-spacing: 0.02em;
+  --type-details-overline-font:
+    normal normal 600 1.2rem/2rem var(--type-base-font-family);
+  --type-details-overline-letter-spacing: 0.08em;
+
+  /* Additional Tokens */
   --background-color: var(--color-neutral-50);
   --nav-height: 6.4rem;
+  --surface: #000;
+
+}
+
+
+/* ==========================================
+   DARK THEME OVERRIDES
+   shadcn/ui-inspired
+   ========================================== */
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] .dropin-design {
+  color-scheme: dark;
+
+  /* Brand */
+  --color-brand-300: #a1a1aa;
+  --color-brand-500: #d4d4d8;
+  --color-brand-600: #e4e4e7;
+  --color-brand-700: #fafafa;
+
+  /* Neutral */
+  --color-neutral-50: #09090b;
+  --color-neutral-100: #18181b;
+  --color-neutral-200: #27272a;
+  --color-neutral-300: #3f3f46;
+  --color-neutral-400: #52525b;
+  --color-neutral-500: #71717a;
+  --color-neutral-600: #a1a1aa;
+  --color-neutral-700: #d4d4d8;
+  --color-neutral-800: #e4e4e7;
+  --color-neutral-900: #fafafa;
+
+  /* Positive */
+  --color-positive-200: #052e16;
+  --color-positive-500: #4ade80;
+  --color-positive-800: #bbf7d0;
+
+  /* Informational */
+  --color-informational-200: #172554;
+  --color-informational-500: #60a5fa;
+  --color-informational-800: #bfdbfe;
+
+  /* Warning */
+  --color-warning-200: #451a03;
+  --color-warning-500: #fbbf24;
+  --color-warning-800: #fde68a;
+
+  /* Alert */
+  --color-alert-200: #450a0a;
+  --color-alert-500: #f87171;
+  --color-alert-800: #fecaca;
+
+  /* Buttons */
+  --color-button-active: var(--color-brand-700);
+  --color-button-focus: #60a5fa;
+  --color-button-hover: var(--color-brand-600);
+  --color-action-button-active: var(--color-neutral-50);
+  --color-action-button-hover: var(--color-neutral-300);
+
+  /* Opacity */
+  --color-opacity-16: rgb(255 255 255 / 16%);
+  --color-opacity-24: rgb(255 255 255 / 24%);
+
+  /* Shapes */
+  --shape-shadow-1: 0 1px 2px rgb(0 0 0 / 24%);
+  --shape-shadow-2: 0 4px 6px rgb(0 0 0 / 32%);
+  --shape-shadow-3: 0 10px 15px rgb(0 0 0 / 40%);
+
+  /* Background */
+  --background-color: var(--color-neutral-50);
+  --surface: #fff;
+}
+
+/* ==========================================
+   GLOBAL THEME STYLES
+========================================== */
+
+html,
+body {
+  background-color: var(--background-color);
+  color: var(--color-neutral-900);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  min-height: 100%;
+
+}
+
+
+/* ==========================================
+   THEME TOGGLE BUTTON
+========================================== */
+
+.nav-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-theme-toggle svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.nav-theme-toggle:hover {
+  background-color: rgb(128 128 128 / 12%);
+}
+
+.nav-theme-toggle:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
 }
 
 /* fallback font */
@@ -137,9 +328,7 @@
   src: local("Helvetica");
 }
 
-html, body {
-  min-height: 100%;
-}
+
 
 html {
   font-size: 62.5%;
@@ -262,7 +451,7 @@ main pre {
   white-space: pre;
 }
 
-main > div {
+main>div {
   margin: var(--spacing-xbig) var(--spacing-small);
 }
 
@@ -456,7 +645,7 @@ main img {
 }
 
 /* sections */
-main > .section {
+main>.section {
   margin: var(--spacing-xbig) 0;
 }
 
@@ -464,18 +653,18 @@ main > .section {
   display: none;
 }
 
-main > .section > div {
+main>.section>div {
   max-width: 1200px;
   margin: auto;
   padding: 0 var(--spacing-medium);
 }
 
-main > .section:first-of-type {
+main>.section:first-of-type {
   margin-top: 0;
 }
 
 @media (min-width: 900px) {
-  main > .section > div {
+  main>.section>div {
     padding: 0 var(--spacing-big);
   }
 }
@@ -489,80 +678,80 @@ main .section.highlight {
 }
 
 main .section[data-padding="default"] {
-    padding: var(--spacing-xxsmall) 0;
+  padding: var(--spacing-xxsmall) 0;
 }
 
 main .section[data-padding="small"] {
-    padding: var(--spacing-xsmall) 0;
+  padding: var(--spacing-xsmall) 0;
 }
 
 main .section[data-padding="medium"] {
-    padding: var(--spacing-small) 0;
+  padding: var(--spacing-small) 0;
 }
 
 main .section[data-padding="large"] {
-    padding: var(--spacing-medium) 0;
+  padding: var(--spacing-medium) 0;
 }
 
 main .section[data-padding="big"] {
-    padding: var(--spacing-big) 0;
+  padding: var(--spacing-big) 0;
 }
 
 main .section[data-padding="xbig"] {
-    padding: var(--spacing-xbig) 0;
+  padding: var(--spacing-xbig) 0;
 }
 
 main .section[data-padding="xxbig"] {
-    padding: var(--spacing-xxbig) 0;
+  padding: var(--spacing-xxbig) 0;
 }
 
 main .section[data-padding="huge"] {
-    padding: var(--spacing-huge) 0;
+  padding: var(--spacing-huge) 0;
 }
 
 main .section[data-padding="xhuge"] {
-    padding: var(--spacing-xhuge) 0;
+  padding: var(--spacing-xhuge) 0;
 }
 
 main .section[data-padding="xxhuge"] {
-    padding: var(--spacing-xxhuge) 0;
+  padding: var(--spacing-xxhuge) 0;
 }
 
 
 main .section[data-margin="small"] {
-    margin: var(--spacing-xsmall) 0;
+  margin: var(--spacing-xsmall) 0;
 }
 
 main .section[data-margin="medium"] {
-    margin: var(--spacing-small) 0;
+  margin: var(--spacing-small) 0;
 }
 
 main .section[data-margin="large"] {
-    margin: var(--spacing-medium) 0;
+  margin: var(--spacing-medium) 0;
 }
 
 main .section[data-margin="big"] {
-    margin: var(--spacing-big) 0;
+  margin: var(--spacing-big) 0;
 }
 
 main .section[data-margin="xbig"] {
-    margin: var(--spacing-xbig) 0;
+  margin: var(--spacing-xbig) 0;
 }
 
 main .section[data-margin="xxbig"] {
-    margin: var(--spacing-xxbig) 0;
+  margin: var(--spacing-xxbig) 0;
 }
 
 main .section[data-margin="huge"] {
-    margin: var(--spacing-huge) 0;
+  margin: var(--spacing-huge) 0;
 }
 
 main .section[data-margin="xhuge"] {
-    margin: var(--spacing-xhuge) 0;
+  margin: var(--spacing-xhuge) 0;
 }
 
 main .section[data-margin="xxhuge"] {
-    margin: var(--spacing-xxhuge) 0;
+  margin: var(--spacing-xxhuge) 0;
 }
 
 /* section metadata - styles - end */
@@ -587,7 +776,7 @@ body.columns main {
   box-sizing: border-box;
 }
 
-body.columns main > .section {
+body.columns main>.section {
   flex: 1;
   flex-basis: 100%;
   max-width: unset;
@@ -596,26 +785,26 @@ body.columns main > .section {
   box-sizing: border-box;
 }
 
-body.columns main > .section:first-child {
+body.columns main>.section:first-child {
   padding-inline-start: 0;
   padding-block-start: 0;
 }
 
-body.columns main > .section:last-child {
+body.columns main>.section:last-child {
   padding-inline-end: 0;
   padding-block-end: 0;
 }
 
-body.columns main > .section > div {
+body.columns main>.section>div {
   max-width: unset;
   padding: unset;
 }
 
-body.columns main > .section > div:not(:last-child) {
+body.columns main>.section>div:not(:last-child) {
   margin-bottom: var(--gap, unset);
 }
 
-body.columns main > .section:empty {
+body.columns main>.section:empty {
   display: none;
 }
 
@@ -634,7 +823,7 @@ body.columns main > .section:empty {
     flex-flow: row wrap;
   }
 
-  body.columns main > .section {
+  body.columns main>.section {
     flex: 1;
     flex-basis: var(--column-width, auto);
   }

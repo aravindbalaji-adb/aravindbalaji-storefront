@@ -24,6 +24,70 @@ const overlay = document.createElement('div');
 overlay.classList.add('overlay');
 document.querySelector('header').insertAdjacentElement('afterbegin', overlay);
 
+function createThemeToggle() {
+  const button = document.createElement('button');
+
+  button.type = 'button';
+  button.className = 'nav-theme-toggle';
+
+  const moonIcon = `
+    <svg width="24" height="24" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true">
+      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5
+        8.5 8.5 0 1 0 20.5 14.5Z"/>
+    </svg>
+  `;
+
+  const sunIcon = `
+    <svg width="24" height="24" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42
+        M17.65 17.65l1.42 1.42M2 12h2M20 12h2
+        M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+    </svg>
+  `;
+
+  let currentTheme = localStorage.getItem('storefront-theme') === 'dark'
+    ? 'dark'
+    : 'light';
+
+  function applyTheme(theme) {
+    currentTheme = theme;
+
+    document.documentElement.dataset.theme = theme;
+
+    button.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+
+    button.setAttribute(
+      'aria-label',
+      theme === 'dark'
+        ? 'Switch to light mode'
+        : 'Switch to dark mode',
+    );
+
+    button.setAttribute(
+      'aria-pressed',
+      String(theme === 'dark'),
+    );
+  }
+
+  applyTheme(currentTheme);
+
+  button.addEventListener('click', () => {
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    localStorage.setItem('storefront-theme', nextTheme);
+
+    applyTheme(nextTheme);
+  });
+
+  return button;
+}
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
     const nav = document.getElementById('nav');
@@ -234,7 +298,7 @@ export default async function decorate(block) {
   }
 
   const navTools = nav.querySelector('.nav-tools');
-
+  navTools.appendChild(createThemeToggle());
   /** Wishlist */
   const wishlist = document.createRange().createContextualFragment(`
      <div class="wishlist-wrapper nav-tools-wrapper">

@@ -39,6 +39,7 @@ import {
   getProductLink,
   renderCartItemPromotions,
 } from '../../scripts/commerce.js';
+import { createFreeShippingMessage, updateFreeShippingMessage } from '../../scripts/components/free-shipping-notification/free-shipping-notification.js';
 
 export default async function decorate(block) {
   // Configuration
@@ -55,6 +56,8 @@ export default async function decorate(block) {
     'undo-remove-item': undo = 'false',
   } = readBlockConfig(block);
 
+  let shippingMessageElement = null;
+
   const placeholders = await fetchPlaceholders();
 
   const _cart = Cart.getCartDataFromCache();
@@ -65,19 +68,19 @@ export default async function decorate(block) {
 
   // Layout
   const fragment = document.createRange().createContextualFragment(`
-    <div class="cart__notification"></div>
-    <div class="cart__wrapper">
-      <div class="cart__left-column">
-        <div class="cart__list"></div>
+      <div class="cart__notification"></div>
+      <div class="cart__wrapper">
+        <div class="cart__left-column">
+          <div class="cart__list"></div>
+        </div>
+        <div class="cart__right-column">
+          <div class="cart__order-summary"></div>
+          <div class="cart__gift-options"></div>
+        </div>
       </div>
-      <div class="cart__right-column">
-        <div class="cart__order-summary"></div>
-        <div class="cart__gift-options"></div>
-      </div>
-    </div>
 
-    <div class="cart__empty-cart"></div>
-  `);
+      <div class="cart__empty-cart"></div>
+    `);
 
   const $wrapper = fragment.querySelector('.cart__wrapper');
   const $notification = fragment.querySelector('.cart__notification');
@@ -188,6 +191,10 @@ export default async function decorate(block) {
       enableRemoveItem: enableRemoveItem === 'true',
       undo: undo === 'true',
       slots: {
+        Heading: async (ctx) => {
+          shippingMessageElement = await createFreeShippingMessage();
+          ctx.appendChild(shippingMessageElement);
+        },
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');
@@ -310,6 +317,8 @@ export default async function decorate(block) {
       const isEmpty = !cartData || cartData.totalQuantity < 1;
       $giftOptions.style.display = isEmpty ? 'none' : '';
       $rightColumn.style.display = isEmpty ? 'none' : '';
+
+      updateFreeShippingMessage(shippingMessageElement, cartData);
 
       if (!cartViewEventPublished) {
         cartViewEventPublished = true;

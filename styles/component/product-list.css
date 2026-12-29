@@ -1,0 +1,16 @@
+.dropin-product-item-card__image img.dropin-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+/* Original price */
+.dropin-product-item-card .special-price-crossed {
+  opacity: 1;
+}
+
+.dropin-product-item-card .special-price-crossed .dropin-price {
+  color: #b91c1c;
+  text-decoration: line-through;
+}
