@@ -16,14 +16,11 @@
 @import url("../design-system/base/spacing.css");
 @import url("../design-system/base/shadows.css");
 @import url("../design-system/base/typography.css");
-
 @import url("../design-system/components/button.css");
 @import url("../design-system/components/form-control.css");
 @import url("../design-system/components/pagination.css");
-
 @import url("../design-system/tokens/button.css");
 @import url("../design-system/tokens/form-control.css");
-
 @import url("./component/product-list.css");
 
 html,
