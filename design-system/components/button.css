@@ -1,0 +1,260 @@
+.dropin-input__label--floating--error {
+  color: unset;
+}
+
+button.dropin-button,
+a.dropin-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-icon-gap);
+  max-width: 100%;
+  margin: 0;
+  border-radius: var(--button-border-radius);
+  font-family: var(--type-base-font-family, system-ui, sans-serif);
+  font-weight: var(--button-font-weight);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--button-transition-duration) var(--button-transition-timing),
+    border-color var(--button-transition-duration) var(--button-transition-timing),
+    color var(--button-transition-duration) var(--button-transition-timing),
+    box-shadow var(--button-transition-duration) var(--button-transition-timing);
+}
+
+button.dropin-button.dropin-button--primary,
+a.dropin-button.dropin-button--primary {
+  background-color: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--primary:hover,
+a.dropin-button.dropin-button--primary:hover {
+  background-color: var(--color-brand-600);
+  border-color: var(--color-brand-600);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--primary:active,
+a.dropin-button.dropin-button--primary:active {
+  background-color: var(--color-brand-700);
+  border-color: var(--color-brand-700);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--secondary,
+a.dropin-button.dropin-button--secondary {
+  background-color: transparent;
+  border-color: var(--color-neutral-400);
+  color: var(--color-neutral-900);
+}
+
+button.dropin-button.dropin-button--secondary:hover,
+a.dropin-button.dropin-button--secondary:hover {
+  background-color: var(--color-neutral-200);
+  border-color: var(--color-neutral-500);
+  color: var(--color-neutral-900);
+}
+
+button.dropin-button.dropin-button--secondary:active,
+a.dropin-button.dropin-button--secondary:active {
+  background-color: var(--color-neutral-300);
+  border-color: var(--color-neutral-500);
+  color: var(--color-neutral-900);
+}
+
+button.dropin-button.dropin-button--info,
+a.dropin-button.dropin-button--info {
+  background-color: var(--color-informational-500);
+  border-color: var(--color-informational-500);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--info:hover,
+a.dropin-button.dropin-button--info:hover {
+  background-color: var(--color-informational-800);
+  border-color: var(--color-informational-800);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--info:active,
+a.dropin-button.dropin-button--info:active {
+  background-color: var(--color-informational-800);
+  border-color: var(--color-informational-800);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--success,
+a.dropin-button.dropin-button--success {
+  background-color: var(--color-positive-500);
+  border-color: var(--color-positive-500);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--success:hover,
+a.dropin-button.dropin-button--success:hover {
+  background-color: var(--color-positive-800);
+  border-color: var(--color-positive-800);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--success:active,
+a.dropin-button.dropin-button--success:active {
+  background-color: var(--color-positive-800);
+  border-color: var(--color-positive-800);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--warning,
+a.dropin-button.dropin-button--warning {
+  background-color: var(--color-warning-500);
+  border-color: var(--color-warning-500);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--warning:hover,
+a.dropin-button.dropin-button--warning:hover {
+  background-color: var(--color-warning-800);
+  border-color: var(--color-warning-800);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--warning:active,
+a.dropin-button.dropin-button--warning:active {
+  background-color: var(--color-warning-800);
+  border-color: var(--color-warning-800);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--danger,
+a.dropin-button.dropin-button--danger {
+  background-color: var(--color-alert-500);
+  border-color: var(--color-alert-500);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--danger:hover,
+a.dropin-button.dropin-button--danger:hover {
+  background-color: var(--color-alert-800);
+  border-color: var(--color-alert-800);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--danger:active,
+a.dropin-button.dropin-button--danger:active {
+  background-color: var(--color-alert-800);
+  border-color: var(--color-alert-800);
+  color: #fff;
+}
+
+button.dropin-button.dropin-button--small,
+a.dropin-button.dropin-button--small {   
+  /* min-height: var(--button-height-sm); */
+  padding: var(--button-padding-y-sm) var(--button-padding-x-sm);
+  font-size: var(--button-font-size-sm);
+}
+
+button.dropin-button.dropin-button--medium,
+a.dropin-button.dropin-button--medium {
+  /* min-height: var(--button-height-md); */
+  padding: var(--button-padding-y-md) var(--button-padding-x-md);
+  font-size: var(--button-font-size-md);
+}
+
+button.dropin-button.dropin-button--large,
+a.dropin-button.dropin-button--large {
+  /* min-height: var(--button-height-lg); */
+  padding: var(--button-padding-y-lg) var(--button-padding-x-lg);
+  font-size: var(--button-font-size-lg);
+}
+
+button.dropin-button.dropin-button--rounded,
+a.dropin-button.dropin-button--rounded {
+  border-radius: var(--button-border-radius-rounded);
+}
+
+button.dropin-button.dropin-button--with-icon,
+a.dropin-button.dropin-button--with-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-icon-gap);
+}
+
+button.dropin-button--with-icon .dropin-button-icon,
+a.dropin-button--with-icon .dropin-button-icon {
+  width: var(--button-icon-size-md);
+  height: var(--button-icon-size-md);
+  flex-shrink: 0;
+  color: inherit;
+}
+
+button.dropin-button--with-icon span,
+a.dropin-button--with-icon span {
+  display: inline-flex;
+  align-items: center;
+}
+
+button.dropin-button:focus-visible,
+a.dropin-button:focus-visible {
+  box-shadow: none;
+  outline: var(--button-focus-width) solid var(--color-button-focus, #7c3aed);
+  outline-offset: var(--button-focus-offset);
+}
+
+button.dropin-button[aria-busy='true'],
+a.dropin-button[aria-busy='true'] {
+  cursor: progress;
+}
+
+:root[data-theme='dark'] button.dropin-button.dropin-button--primary,
+:root[data-theme='dark'] a.dropin-button.dropin-button--primary,
+:root[data-theme='dark'] button.dropin-button.dropin-button--primary:hover,
+:root[data-theme='dark'] a.dropin-button.dropin-button--primary:hover,
+:root[data-theme='dark'] button.dropin-button.dropin-button--primary:active,
+:root[data-theme='dark'] a.dropin-button.dropin-button--primary:active {
+  color: var(--color-neutral-50);
+}
+
+:root[data-theme='dark'] button.dropin-button.dropin-button--info,
+:root[data-theme='dark'] a.dropin-button.dropin-button--info,
+:root[data-theme='dark'] button.dropin-button.dropin-button--success,
+:root[data-theme='dark'] a.dropin-button.dropin-button--success,
+:root[data-theme='dark'] button.dropin-button.dropin-button--warning,
+:root[data-theme='dark'] a.dropin-button.dropin-button--warning,
+:root[data-theme='dark'] button.dropin-button.dropin-button--danger,
+:root[data-theme='dark'] a.dropin-button.dropin-button--danger {
+  color: var(--color-neutral-50);
+}
+
+button.dropin-button:disabled,
+button.dropin-button[aria-disabled='true'],
+a.dropin-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: var(--button-disabled-opacity);
+}
+
+@media (max-width: 600px) {
+
+  button.dropin-button.dropin-button--medium,
+  a.dropin-button.dropin-button--medium {
+    /* min-height: var(--button-height-md); */
+    padding: var(--button-padding-y-md) var(--button-padding-x-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  button.dropin-button,
+  a.dropin-button {
+    transition: none;
+  }
+}

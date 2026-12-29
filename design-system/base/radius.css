@@ -1,0 +1,19 @@
+:root,
+.dropin-design {
+  /* Border Radius */
+  --shape-border-radius-1: 6px;
+  --shape-border-radius-2: 8px;
+  --shape-border-radius-3: 12px;
+
+  /* Border Width */
+  --shape-border-width-1: 1px;
+  --shape-border-width-2: 1.5px;
+  --shape-border-width-3: 2px;
+  --shape-border-width-4: 4px;
+
+  /* Icon Stroke */
+  --shape-icon-stroke-1: 1px;
+  --shape-icon-stroke-2: 1.5px;
+  --shape-icon-stroke-3: 2px;
+  --shape-icon-stroke-4: 4px;
+}

@@ -1,0 +1,47 @@
+:root,
+.dropin-design {
+  --field-height-sm: 24px;
+  --field-height-md: 32px;
+  --field-height-lg: 40px;
+
+  --field-font-size-sm: 12px;
+  --field-font-size-md: 14px;
+  --field-font-size-lg: 16px;
+
+  --field-padding-x-sm: 8px;
+  --field-padding-x-md: 12px;
+  --field-padding-x-lg: 16px;
+
+  --field-padding-y-sm: 2px;
+  --field-padding-y-md: 4px;
+  --field-padding-y-lg: 6px;
+
+  --field-border-width: 1px;
+  --field-border-radius: 6px;
+
+  --field-border-color: var(--color-neutral-400);
+  --field-border-hover: var(--color-brand-500);
+
+  --field-background: var(--color-neutral-50);
+  --field-text: var(--color-neutral-900);
+  --field-placeholder: var(--color-neutral-600);
+
+  --field-focus-color: var(--color-brand-500);
+  --field-focus-ring: rgb(124 58 237 / 15%);
+
+  --field-error-color: var(--color-alert-500);
+  --field-error-ring: rgb(255 77 79 / 15%);
+
+  --field-disabled-background: var(--color-neutral-200);
+  --field-disabled-border: var(--color-neutral-300);
+  --field-disabled-text: var(--color-neutral-600);
+
+  --field-transition-duration: 0.16s;
+  --field-transition-timing: ease;
+}
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] .dropin-design {
+  --field-focus-ring: rgb(167 139 250 / 20%);
+  --field-error-ring: rgb(255 120 117 / 20%);
+}

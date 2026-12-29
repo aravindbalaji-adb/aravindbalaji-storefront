@@ -264,6 +264,7 @@ export default async function decorate(block) {
                     }
                     : undefined,
                   variant: 'primary',
+                  size: 'large',
                   disabled: !ctx.item.inStock,
                 })(addToCart);
               } else {
