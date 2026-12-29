@@ -64,7 +64,6 @@
 
 @media (hover: none),
 (pointer: coarse) {
-
   .product-image-magnifier__lens,
   .product-image-magnifier__preview {
     display: none;

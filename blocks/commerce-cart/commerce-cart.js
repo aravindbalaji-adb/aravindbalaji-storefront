@@ -39,7 +39,8 @@ import {
   getProductLink,
   renderCartItemPromotions,
 } from '../../scripts/commerce.js';
-import { createFreeShippingMessage, updateFreeShippingMessage,FREE_SHIPPING_THRESHOLD } from '../../scripts/components/free-shipping-notification/free-shipping-notification.js';
+import { createFreeShippingMessage, updateFreeShippingMessage } from '../../scripts/components/free-shipping-notification/free-shipping-notification.js';
+
 export default async function decorate(block) {
   // Configuration
   const {
@@ -56,7 +57,6 @@ export default async function decorate(block) {
   } = readBlockConfig(block);
 
   let shippingMessageElement = null;
-
 
   const placeholders = await fetchPlaceholders();
 
@@ -101,7 +101,6 @@ export default async function decorate(block) {
     $wrapper.removeAttribute('hidden');
     $emptyCart.setAttribute('hidden', '');
   }
-
 
   // Handle Edit Button Click
   async function handleEditButtonClick(cartItem) {
@@ -313,20 +312,12 @@ export default async function decorate(block) {
   events.on(
     'cart/data',
     (cartData) => {
-
       toggleEmptyCart(isCartEmpty(cartData));
 
       const isEmpty = !cartData || cartData.totalQuantity < 1;
       $giftOptions.style.display = isEmpty ? 'none' : '';
       $rightColumn.style.display = isEmpty ? 'none' : '';
 
-      // Free shipping validation
-      const subtotal = Number(
-        cartData?.subtotal?.excludingTax?.value ?? 0,
-      );
-
-
-      // Update free-shipping notification
       updateFreeShippingMessage(shippingMessageElement, cartData);
 
       if (!cartViewEventPublished) {

@@ -469,8 +469,8 @@ export const renderOrderSummary = async (container) => renderContainer(
       Coupons: renderCartCoupons,
       GiftCards: renderGiftCards,
     },
-  })(container)
-)
+  })(container),
+);
 
 /**
  * Renders cart summary list with custom heading, thumbnail and gift options slots

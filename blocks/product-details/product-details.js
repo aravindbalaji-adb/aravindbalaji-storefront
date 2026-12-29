@@ -144,7 +144,7 @@ export default async function decorate(block) {
     //   }
     // },
 
-     //Custom Slot
+    // Custom Slot
     CarouselMainImage: (ctx) => {
       if (ctx.mediaType !== 'image') return;
 
@@ -153,7 +153,7 @@ export default async function decorate(block) {
 
       tryRenderAemAssetsImage(ctx, {
         ...imageSlotConfig(ctx),
-        wrapper,  
+        wrapper,
       });
 
       const image = wrapper.querySelector('img');

@@ -52,18 +52,16 @@ function createThemeToggle() {
     </svg>
   `;
 
-  let currentTheme =
-    localStorage.getItem('storefront-theme') === 'dark'
-      ? 'dark'
-      : 'light';
+  let currentTheme = localStorage.getItem('storefront-theme') === 'dark'
+    ? 'dark'
+    : 'light';
 
   function applyTheme(theme) {
     currentTheme = theme;
 
     document.documentElement.dataset.theme = theme;
 
-    button.innerHTML =
-      theme === 'dark' ? sunIcon : moonIcon;
+    button.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
 
     button.setAttribute(
       'aria-label',
@@ -81,8 +79,7 @@ function createThemeToggle() {
   applyTheme(currentTheme);
 
   button.addEventListener('click', () => {
-    const nextTheme =
-      currentTheme === 'dark' ? 'light' : 'dark';
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
     localStorage.setItem('storefront-theme', nextTheme);
 

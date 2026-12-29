@@ -55,7 +55,6 @@ export default function createImageMagnifier(image) {
         // Use original image dimensions, excluding CSS transform
         const imageWidth = image.offsetWidth;
         const imageHeight = image.offsetHeight;
-        
 
         if (!imageWidth || !imageHeight) return;
 
@@ -195,11 +194,9 @@ export default function createImageMagnifier(image) {
         const zoomWidth = previewWidth * (rect.width / lensWidth);
         const zoomHeight = previewHeight * (rect.height / lensHeight);
 
-        preview.style.backgroundImage =
-          `url("${image.currentSrc || image.src}")`;
+        preview.style.backgroundImage = `url("${image.currentSrc || image.src}")`;
 
-        preview.style.backgroundSize =
-          `${zoomWidth}px ${zoomHeight}px`;
+        preview.style.backgroundSize = `${zoomWidth}px ${zoomHeight}px`;
 
         const xPercent = rect.width > lensWidth
           ? (lensX / (rect.width - lensWidth)) * 100
@@ -209,8 +206,7 @@ export default function createImageMagnifier(image) {
           ? (lensY / (rect.height - lensHeight)) * 100
           : 0;
 
-        preview.style.backgroundPosition =
-          `${xPercent}% ${yPercent}%`;
+        preview.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
 
         lens.classList.add(
           'product-image-magnifier__lens--visible',
