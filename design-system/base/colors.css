@@ -1,0 +1,118 @@
+:root,
+.dropin-design {
+  color-scheme: light;
+
+  /* Brand */
+  --color-brand-300: #c4b5fd;
+  --color-brand-500: #7c3aed;
+  --color-brand-600: #6d28d9;
+  --color-brand-700: #5b21b6;
+
+
+  /* Neutral */
+  --color-neutral-50: #ffffff;
+  --color-neutral-100: #fafafa;
+  --color-neutral-200: #f5f5f5;
+  --color-neutral-300: #f0f0f0;
+  --color-neutral-400: #d9d9d9;
+  --color-neutral-500: #bfbfbf;
+  --color-neutral-600: #8c8c8c;
+  --color-neutral-700: #595959;
+  --color-neutral-800: #434343;
+  --color-neutral-900: #262626;
+
+  /* Positive */
+  --color-positive-200: #f6ffed;
+  --color-positive-500: #52c41a;
+  --color-positive-800: #237804;
+
+  /* Informational */
+  --color-informational-200: #e6f4ff;
+  --color-informational-500: #1677ff;
+  --color-informational-800: #0958d9;
+
+  /* Warning */
+  --color-warning-200: #fffbe6;
+  --color-warning-500: #faad14;
+  --color-warning-800: #ad6800;
+
+  /* Alert */
+  --color-alert-200: #fff2f0;
+  --color-alert-500: #ff4d4f;
+  --color-alert-800: #a8071a;
+
+  /* Buttons */
+  --color-button-active: var(--color-brand-700);
+  --color-button-focus: var(--color-brand-500);
+  --color-button-hover: var(--color-brand-600);
+
+  --color-action-button-active: var(--color-neutral-50);
+  --color-action-button-hover: var(--color-neutral-300);
+
+  /* Opacity */
+  --color-opacity-16: rgb(0 0 0 / 16%);
+  --color-opacity-24: rgb(0 0 0 / 24%);
+
+  /* Additional */
+  --background-color: var(--color-neutral-50);
+  --surface: #000000;
+}
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] .dropin-design {
+  color-scheme: dark;
+
+  --color-brand-300: #4c1d95;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #a78bfa;
+  --color-brand-700: #c4b5fd;
+
+
+  /* Neutral */
+  --color-neutral-50: #141414;
+  --color-neutral-100: #1f1f1f;
+  --color-neutral-200: #262626;
+  --color-neutral-300: #303030;
+  --color-neutral-400: #434343;
+  --color-neutral-500: #595959;
+  --color-neutral-600: #8c8c8c;
+  --color-neutral-700: #bfbfbf;
+  --color-neutral-800: #d9d9d9;
+  --color-neutral-900: #f5f5f5;
+
+  /* Positive */
+  --color-positive-200: #162312;
+  --color-positive-500: #49aa19;
+  --color-positive-800: #95de64;
+
+  /* Informational */
+  --color-informational-200: #111a2c;
+  --color-informational-500: #1668dc;
+  --color-informational-800: #69b1ff;
+
+  /* Warning */
+  --color-warning-200: #2b2111;
+  --color-warning-500: #d89614;
+  --color-warning-800: #ffd666;
+
+  /* Alert */
+  --color-alert-200: #2a1215;
+  --color-alert-500: #dc4446;
+  --color-alert-800: #ff7875;
+
+  /* Buttons */
+  --color-button-active: var(--color-brand-700);
+  --color-button-focus: var(--color-brand-500);
+  --color-button-hover: var(--color-brand-600);
+
+  --color-action-button-active: var(--color-neutral-50);
+  --color-action-button-hover: var(--color-neutral-300);
+
+  /* Opacity */
+  --color-opacity-16: rgb(255 255 255 / 16%);
+  --color-opacity-24: rgb(255 255 255 / 24%);
+
+  /* Additional */
+  --background-color: var(--color-neutral-50);
+  --surface: #ffffff;
+}

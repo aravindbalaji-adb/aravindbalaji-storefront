@@ -1,0 +1,46 @@
+:root,
+.dropin-design {
+ --button-height: 32px;
+  --button-height-sm: 24px;
+  --button-height-md: var(--button-height);
+  --button-height-lg: 40px;
+
+  --button-padding-x: 16px;
+  --button-padding-x-sm: 12px;
+  --button-padding-x-md: var(--button-padding-x);
+  --button-padding-x-lg: 24px;
+
+  --button-padding-y-sm: 6px;
+  --button-padding-y-md: 8px;
+  --button-padding-y-lg: 12px;
+
+  --button-font-size: 14px;
+  --button-font-size-sm: 12px;
+  --button-font-size-md: var(--button-font-size);
+  --button-font-size-lg: 16px;
+
+  --button-font-weight: 600;
+
+  --button-border-radius: 8px;
+  --button-border-radius-sm: 6px;
+  --button-border-radius-md: 8px;
+  --button-border-radius-lg: 8px;
+  --button-border-radius-rounded: 9999px;
+
+  --button-border-width: 1px;
+
+  --button-icon-size: 20px;
+  --button-icon-size-sm: 16px;
+  --button-icon-size-md: var(--button-icon-size);
+  --button-icon-size-lg: 24px;
+
+  --button-icon-gap: 8px;
+
+  --button-transition-duration: 0.2s;
+  --button-transition-timing: ease;
+
+  --button-focus-width: 2px;
+  --button-focus-offset: 3px;
+
+  --button-disabled-opacity: 0.7;
+}
