@@ -27,5 +27,3 @@ const css = files
   .join('\n\n');
 
 fs.writeFileSync(output, css);
-
-console.log('CSS bundle generated successfully.');
