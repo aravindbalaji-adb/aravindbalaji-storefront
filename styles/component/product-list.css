@@ -1,6 +1,5 @@
 .dropin-product-item-card {
   box-sizing: border-box;
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-small);
@@ -138,18 +137,18 @@
   flex-shrink: 0;
 }
 
-.dropin-product-item-card .product-discovery-product-actions__wishlist-toggle,
+.dropin-product-item-card .product-image__wishlist-toggle,
 .dropin-product-item-card .footer__button--wishlist-toggle {
   position: absolute;
-  top: var(--spacing-medium);
-  right: var(--spacing-medium);
+  top: var(--spacing-small);
+  right: var(--spacing-small);
   z-index: 2;
   flex: none;
   width: auto;
 }
 
 
-.dropin-product-item-card .product-discovery-product-actions__wishlist-toggle .dropin-iconButton svg,
+.dropin-product-item-card .product-image__wishlist-toggle .dropin-iconButton svg,
 .dropin-product-item-card .footer__button--wishlist-toggle .dropin-iconButton svg {
   width: var(--button-icon-size-md);
   height: var(--button-icon-size-md);
@@ -165,12 +164,11 @@
   padding-bottom: 3rem;
 }
 
-.dropin-content-grid{
-  overflow:unset;
+.dropin-content-grid {
+  overflow: unset;
 }
 
-.dropin-product-item-card
-.special-price-crossed .dropin-price {
+.dropin-product-item-card .special-price-crossed .dropin-price {
   color: var(--color-neutral-700);
   text-decoration: line-through;
   opacity: 1;
@@ -181,13 +179,7 @@
     padding: var(--spacing-medium);
   }
 
-  .dropin-product-item-card .product-discovery-product-actions__wishlist-toggle,
-  .dropin-product-item-card .footer__button--wishlist-toggle {
-    top: var(--spacing-big);
-    right: var(--spacing-big);
-  }
-
-  .recommendations-product-item-card.dropin-product-item-card .product-discovery-product-actions__wishlist-toggle,
+  .recommendations-product-item-card.dropin-product-item-card .product-image__wishlist-toggle,
   .dropin-product-item-card .footer__button--wishlist-toggle {
     top: 55px;
     right: 55px;
@@ -206,11 +198,6 @@
     color: var(--color-brand-600);
   }
 
-  .dropin-product-item-card .product-discovery-product-actions__wishlist-toggle .dropin-iconButton:hover,
-  .dropin-product-item-card .footer__button--wishlist-toggle .dropin-iconButton:hover {
-    background-color: var(--color-neutral-200);
-    color: var(--color-brand-600);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -221,10 +208,7 @@
   }
 }
 
-/* ==========================================
-   PRODUCT CARD SKELETON
-   MOBILE FIRST
-   ========================================== */
+/* SKELETON */
 .dropin-product-item-card-skeleton {
   box-sizing: border-box;
   position: relative;
@@ -325,12 +309,6 @@
 @media only screen and (min-width: 768px) {
   .dropin-product-item-card-skeleton {
     padding: var(--spacing-medium);
-  }
-}
-
-@media only screen and (min-width: 1024px) {
-  .dropin-product-item-card-skeleton {
-    gap: var(--spacing-medium);
   }
 }
 
