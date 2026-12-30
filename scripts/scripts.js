@@ -77,7 +77,6 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
   });
 }
 
-
 /**
  * Prioritizes the homepage hero image for LCP.
  *
