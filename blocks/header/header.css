@@ -735,7 +735,6 @@ header nav[aria-expanded='true'] .nav-sections {
 }
 
 @media only screen and (max-width: 899px) {
-
   header nav .nav-hamburger button:hover,
   header nav .nav-hamburger button:active,
   header nav .nav-hamburger button:focus {
@@ -1087,7 +1086,6 @@ header nav[aria-expanded='true'] .nav-sections {
 }
 
 @media only screen and (max-width: 1023px) {
-
   .nav-tools .nav-theme-toggle,
   .nav-tools .wishlist-wrapper,
   .nav-tools .minicart-wrapper {
@@ -1112,7 +1110,6 @@ header nav[aria-expanded='true'] .nav-sections {
 }
 
 @media only screen and (max-height: 819px) {
-
   .cart-mini-cart,
   .cart-mini-cart:not(:has(.cart-empty-cart)),
   .cart-mini-cart:has(.cart-empty-cart) {
@@ -1125,7 +1122,6 @@ header nav[aria-expanded='true'] .nav-sections {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   header nav,
   header nav * {
     scroll-behavior: auto;
