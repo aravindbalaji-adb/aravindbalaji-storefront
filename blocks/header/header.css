@@ -332,6 +332,8 @@ header nav .nav-tools button.nav-search-button {
   background-position: center;
 }
 
+
+
 header nav .nav-tools button.nav-cart-button[data-count]::after {
   content: attr(data-count);
   position: absolute;
@@ -571,8 +573,9 @@ header .nav-search-input .search_autocomplete .popover-container {
   background-image: url("../../icons/heart-dark.svg");
 }
 
-:root[data-theme='dark'] header nav svg g {
-  stroke: var(--color-neutral-900);
+
+header nav svg g{
+  stroke: var(--surface);
 }
 
 .product-discovery--search-bar-results__grid {
@@ -732,6 +735,7 @@ header nav[aria-expanded='true'] .nav-sections {
 }
 
 @media only screen and (max-width: 899px) {
+
   header nav .nav-hamburger button:hover,
   header nav .nav-hamburger button:active,
   header nav .nav-hamburger button:focus {
@@ -1083,6 +1087,7 @@ header nav[aria-expanded='true'] .nav-sections {
 }
 
 @media only screen and (max-width: 1023px) {
+
   .nav-tools .nav-theme-toggle,
   .nav-tools .wishlist-wrapper,
   .nav-tools .minicart-wrapper {
@@ -1107,6 +1112,7 @@ header nav[aria-expanded='true'] .nav-sections {
 }
 
 @media only screen and (max-height: 819px) {
+
   .cart-mini-cart,
   .cart-mini-cart:not(:has(.cart-empty-cart)),
   .cart-mini-cart:has(.cart-empty-cart) {
@@ -1119,6 +1125,7 @@ header nav[aria-expanded='true'] .nav-sections {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   header nav,
   header nav * {
     scroll-behavior: auto;
