@@ -38,12 +38,14 @@ body {
   font: var(--type-body-1-default-font);
   letter-spacing: var(--type-body-1-default-letter-spacing);
   margin: 0;
-  color: var(--color-neutral-800);
-  display: grid;
+      background-color: var(--color-light, #fff);
+    color: var(--color-dark, #000);
   grid-template-rows: auto 1fr auto;
   grid-template-columns: 100%;
   -webkit-font-smoothing: antialiased;
 }
+
+
 
 body:not(.appear) {
   display: none;
