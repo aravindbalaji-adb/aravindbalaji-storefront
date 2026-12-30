@@ -7,6 +7,7 @@
   grid-template-columns: repeat(var(--grid-1-columns), 1fr);
   column-gap: var(--grid-1-gutters);
   margin-top: var(--spacing-medium);
+  height: 100vh
 }
 
 .product-details__left-column {
@@ -44,9 +45,9 @@
 }
 
 .product-details__gallery .pdp-overlay__content .pdp-carousel,
-.product-details__gallery .pdp-overlay__content .pdp-carousel--thumbnailsRow
-{
-  max-height: unset;;
+.product-details__gallery .pdp-overlay__content .pdp-carousel--thumbnailsRow {
+  max-height: unset;
+  ;
 }
 
 
@@ -67,7 +68,7 @@
   grid-auto-rows: max-content;
 }
 
-.product-details__buttons > div {
+.product-details__buttons>div {
   display: contents;
 }
 
@@ -130,4 +131,8 @@
   border: 0;
   overflow: hidden;
   white-space: nowrap;
+}
+
+.product-details-container.cards-container .cards-wrapper {
+  margin: 0
 }
