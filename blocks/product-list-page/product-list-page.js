@@ -158,10 +158,28 @@ export default async function decorate(block) {
       slots: {
         ProductImage: (ctx) => {
           const { product, defaultImageProps } = ctx;
+
+          // Image container
+          const imageWrapper = document.createElement('div');
+          imageWrapper.className = 'product-image-wrapper';
+
+          // Product link
           const anchorWrapper = document.createElement('a');
           anchorWrapper.href = getProductLink(product.urlKey, product.sku);
-          anchorWrapper.setAttribute('aria-label', product.name || product.sku);
+          anchorWrapper.setAttribute(
+            'aria-label',
+            product.name || product.sku,
+          );
 
+          // Wishlist Button
+          const $wishlistToggle = document.createElement('div');
+          $wishlistToggle.classList.add('product-image__wishlist-toggle');
+          wishlistRender.render(WishlistToggle, {
+            product: ctx.product,
+            variant: 'tertiary',
+          })($wishlistToggle);
+
+          // Render product image
           tryRenderAemAssetsImage(ctx, {
             alias: product.sku,
             imageProps: defaultImageProps,
@@ -171,6 +189,12 @@ export default async function decorate(block) {
               height: defaultImageProps.height,
             },
           });
+
+          // Add wishlist to image wrapper
+          imageWrapper.appendChild(anchorWrapper);
+          imageWrapper.appendChild($wishlistToggle);
+
+          ctx.replaceWith(imageWrapper);
         },
         ProductActions: (ctx) => {
           const actionsWrapper = document.createElement('div');
@@ -178,15 +202,7 @@ export default async function decorate(block) {
           // Add to Cart Button
           const addToCartBtn = getAddToCartButton(ctx.product);
           addToCartBtn.className = 'product-discovery-product-actions__add-to-cart';
-          // Wishlist Button
-          const $wishlistToggle = document.createElement('div');
-          $wishlistToggle.classList.add('product-discovery-product-actions__wishlist-toggle');
-          wishlistRender.render(WishlistToggle, {
-            product: ctx.product,
-            variant: 'tertiary',
-          })($wishlistToggle);
           actionsWrapper.appendChild(addToCartBtn);
-          actionsWrapper.appendChild($wishlistToggle);
           ctx.replaceWith(actionsWrapper);
         },
       },

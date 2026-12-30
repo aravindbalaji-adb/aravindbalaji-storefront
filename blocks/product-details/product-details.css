@@ -1,4 +1,6 @@
 @import url('./product-image-magnifier.css');
+@import url("../../design-system/components/features/product-list.css");
+
 
 .product-details__wrapper {
   display: grid;

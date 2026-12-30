@@ -13,11 +13,11 @@ const files = [
   'design-system/tokens/button.css',
   'design-system/tokens/form-control.css',
 
-  'design-system/components/button.css',
-  'design-system/components/form-control.css',
-  'design-system/components/pagination.css',
+  'design-system/components/ui/button.css',
+  'design-system/components/ui/form-control.css',
+  'design-system/components/ui/pagination.css',
 
-  'styles/component/product-list.css',
+  'design-system/components/features/product-list.css',
 ];
 
 const output = path.join(root, 'styles/styles.css');

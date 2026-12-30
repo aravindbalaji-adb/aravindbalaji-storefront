@@ -85,7 +85,7 @@
   position: fixed;
   display: none;
   box-sizing: border-box;
-  background-color: #fff;
+  background-color: var(--color-neutral-50);
   background-repeat: no-repeat;
   background-position: center;
   border: 1px solid #ddd;

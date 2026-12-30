@@ -32,21 +32,21 @@ button.dropin-button.dropin-button--primary,
 a.dropin-button.dropin-button--primary {
   background-color: var(--color-brand-500);
   border-color: var(--color-brand-500);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--primary:hover,
 a.dropin-button.dropin-button--primary:hover {
   background-color: var(--color-brand-600);
   border-color: var(--color-brand-600);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--primary:active,
 a.dropin-button.dropin-button--primary:active {
   background-color: var(--color-brand-700);
   border-color: var(--color-brand-700);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--secondary,
@@ -74,84 +74,84 @@ button.dropin-button.dropin-button--info,
 a.dropin-button.dropin-button--info {
   background-color: var(--color-informational-500);
   border-color: var(--color-informational-500);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--info:hover,
 a.dropin-button.dropin-button--info:hover {
   background-color: var(--color-informational-800);
   border-color: var(--color-informational-800);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--info:active,
 a.dropin-button.dropin-button--info:active {
   background-color: var(--color-informational-800);
   border-color: var(--color-informational-800);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--success,
 a.dropin-button.dropin-button--success {
   background-color: var(--color-positive-500);
   border-color: var(--color-positive-500);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--success:hover,
 a.dropin-button.dropin-button--success:hover {
   background-color: var(--color-positive-800);
   border-color: var(--color-positive-800);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--success:active,
 a.dropin-button.dropin-button--success:active {
   background-color: var(--color-positive-800);
   border-color: var(--color-positive-800);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--warning,
 a.dropin-button.dropin-button--warning {
   background-color: var(--color-warning-500);
   border-color: var(--color-warning-500);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--warning:hover,
 a.dropin-button.dropin-button--warning:hover {
   background-color: var(--color-warning-800);
   border-color: var(--color-warning-800);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--warning:active,
 a.dropin-button.dropin-button--warning:active {
   background-color: var(--color-warning-800);
   border-color: var(--color-warning-800);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--danger,
 a.dropin-button.dropin-button--danger {
   background-color: var(--color-alert-500);
   border-color: var(--color-alert-500);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--danger:hover,
 a.dropin-button.dropin-button--danger:hover {
   background-color: var(--color-alert-800);
   border-color: var(--color-alert-800);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--danger:active,
 a.dropin-button.dropin-button--danger:active {
   background-color: var(--color-alert-800);
   border-color: var(--color-alert-800);
-  color: #fff;
+  color: var(--color-neutral-50);
 }
 
 button.dropin-button.dropin-button--small,

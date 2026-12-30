@@ -1,3 +1,5 @@
+@import url("../../design-system/components/features/product-list.css");
+
 
 .block.product-list-page .search__wrapper {
     display: grid;
