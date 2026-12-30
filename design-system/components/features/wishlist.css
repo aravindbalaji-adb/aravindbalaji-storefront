@@ -1,10 +1,11 @@
-/* SKELETON */
 .wishlist-wishlist .dropin-skeleton {
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-small);
     width: 100%;
     min-width: 0;
+    padding-block: var(--spacing-big);
 }
 
 .wishlist-wishlist .dropin-skeleton-row {
@@ -32,6 +33,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 1;
+    flex-shrink: 0;
     border-radius: var(--shape-border-radius-2);
     background-color: var(--color-neutral-200);
 }
@@ -40,7 +42,7 @@
     content: "";
     display: block;
     width: 100%;
-    height: 120px;
+    height: 128px;
     flex-shrink: 0;
     background:
         linear-gradient(var(--color-neutral-200),
@@ -53,7 +55,24 @@
 
 @media only screen and (min-width: 768px) {
     .wishlist-wishlist .dropin-skeleton {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--spacing-medium);
+    }
+}
+
+@media only screen and (min-width: 1024px) {
+    .wishlist-wishlist .dropin-skeleton {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--spacing-big);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wishlist-wishlist .dropin-skeleton-row,
+    .wishlist-wishlist .dropin-skeleton-row::before,
+    .wishlist-wishlist .dropin-skeleton-row::after {
+        animation: none;
+        transition: none;
     }
 }
