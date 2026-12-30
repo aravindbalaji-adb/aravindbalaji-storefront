@@ -1,6 +1,15 @@
+:root {
+   --hero-overlay: rgb(91 33 182 / 25%);
+}
+
+:root[data-theme='dark'] {
+    --hero-overlay: rgb(76 29 149 / 40%);
+}
+
 .hero-container .hero-wrapper {
   max-width: unset;
   padding: 0;
+  background:var(--hero-overlay)
 }
 
 .hero {
@@ -9,7 +18,7 @@
   min-height: 300px;
 }
 
-.hero h1 {
+.hero h2 {
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
