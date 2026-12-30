@@ -171,14 +171,13 @@ export default async function decorate(block) {
             product.name || product.sku,
           );
 
-         // Wishlist Button
+          // Wishlist Button
           const $wishlistToggle = document.createElement('div');
           $wishlistToggle.classList.add('product-image__wishlist-toggle');
           wishlistRender.render(WishlistToggle, {
             product: ctx.product,
             variant: 'tertiary',
           })($wishlistToggle);
-
 
           // Render product image
           tryRenderAemAssetsImage(ctx, {
