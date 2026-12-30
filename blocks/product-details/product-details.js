@@ -136,15 +136,6 @@ export default async function decorate(block) {
       }
     },
 
-    // CarouselMainImage: (ctx) => {
-    //   if (ctx.mediaType === 'image') {
-    //     tryRenderAemAssetsImage(ctx, {
-    //       ...imageSlotConfig(ctx),
-    //     });
-    //   }
-    // },
-
-    // Custom Slot
     CarouselMainImage: (ctx) => {
       if (ctx.mediaType !== 'image') return;
 
@@ -219,7 +210,6 @@ export default async function decorate(block) {
       gap: 'small',
       loop: false,
       videos: true, // Display videos if available
-      // zoom: true,
       imageParams: {
         ...IMAGES_SIZES,
       },

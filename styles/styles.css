@@ -21,8 +21,7 @@
 @import url("../design-system/components/pagination.css");
 @import url("../design-system/tokens/button.css");
 @import url("../design-system/tokens/form-control.css");
-@import url("./component/product-list.css");
-@import url("./component/wishlist.css");
+@import url("../design-system/components/wishlist.css");
 
 
 
