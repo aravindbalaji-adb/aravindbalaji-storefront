@@ -77,6 +77,36 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
   });
 }
 
+
+/**
+ * Prioritizes the homepage hero image for LCP.
+ *
+ * Does not modify product images, PDP galleries,
+ * wishlist images, or other Commerce drop-ins.
+ *
+ * @param {Element} main Main content element.
+ */
+function prioritizeLCPImage(main) {
+  if (!main) return;
+
+  const { pathname } = window.location;
+
+  // Only prioritize the homepage hero.
+  if (pathname !== '/' && pathname !== '/index') return;
+
+  const firstSection = main.querySelector('.section');
+
+  if (!firstSection) return;
+
+  const heroImage = firstSection.querySelector('picture img');
+
+  if (!heroImage) return;
+
+  heroImage.loading = 'eager';
+  heroImage.fetchPriority = 'high';
+  heroImage.decoding = 'async';
+}
+
 /**
  * load fonts.css and set a session storage flag
  */
@@ -213,6 +243,7 @@ async function loadEager(doc) {
     try {
       await initializeCommerce();
       decorateMain(main);
+      prioritizeLCPImage(main);
       applyTemplates(doc);
       await loadCommerceEager();
     } catch (e) {
