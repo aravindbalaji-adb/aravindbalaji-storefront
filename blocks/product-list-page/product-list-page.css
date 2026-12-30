@@ -1,4 +1,5 @@
 @import url("../../design-system/components/features/product-list.css");
+@import url("../../design-system/components/ui/pagination.css");
 
 
 .block.product-list-page .search__wrapper {
