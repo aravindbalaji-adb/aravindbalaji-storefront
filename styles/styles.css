@@ -1095,17 +1095,14 @@ html {
 }
 
 body {
-  font: var(--type-body-1-default-font);
+font: var(--type-body-1-default-font);
   letter-spacing: var(--type-body-1-default-letter-spacing);
   margin: 0;
-      background-color: var(--color-light, #fff);
-    color: var(--color-dark, #000);
+  display: grid;
   grid-template-rows: auto 1fr auto;
   grid-template-columns: 100%;
   -webkit-font-smoothing: antialiased;
 }
-
-
 
 body:not(.appear) {
   display: none;
