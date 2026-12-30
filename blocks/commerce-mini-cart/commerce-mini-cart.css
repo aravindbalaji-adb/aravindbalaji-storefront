@@ -1,3 +1,7 @@
+.cart-mini-cart__products{
+ padding-inline:0.5rem;
+}
+
 .commerce-mini-cart__update-message {
     display: none;
     font: var(--type-body-2-default-font);

@@ -1,10 +1,10 @@
-// Drop-in Tools
 import { events } from '@dropins/tools/event-bus.js';
 import { getCookie } from '@dropins/tools/lib.js';
-
 import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
+
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+
 import {
   fetchPlaceholders,
   getProductLink,
@@ -15,14 +15,17 @@ import {
 
 import renderSellerAssistedBuyingBanner from './renderSellerAssistedBuyingBanner.js';
 
-// media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
 
 const labels = await fetchPlaceholders();
 
 const overlay = document.createElement('div');
 overlay.classList.add('overlay');
-document.querySelector('header').insertAdjacentElement('afterbegin', overlay);
+
+document.querySelector('header')?.insertAdjacentElement(
+  'afterbegin',
+  overlay,
+);
 
 function createThemeToggle() {
   const button = document.createElement('button');
@@ -88,255 +91,420 @@ function createThemeToggle() {
 
   return button;
 }
-function closeOnEscape(e) {
-  if (e.code === 'Escape') {
-    const nav = document.getElementById('nav');
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      toggleAllNavSections(navSections);
-      overlay.classList.remove('show');
-      navSectionExpanded.focus();
-    } else if (!isDesktop.matches) {
-      toggleMenu(nav, navSections);
-      overlay.classList.remove('show');
-      nav.querySelector('button').focus();
-      const navWrapper = document.querySelector('.nav-wrapper');
-      navWrapper.classList.remove('active');
-    }
-  }
-}
 
-function closeOnFocusLost(e) {
-  const nav = e.currentTarget;
-  if (!nav.contains(e.relatedTarget)) {
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      toggleAllNavSections(navSections, false);
-      overlay.classList.remove('show');
-    } else if (!isDesktop.matches) {
-      toggleMenu(nav, navSections, true);
-    }
-  }
-}
-
-function openOnKeydown(e) {
-  const focused = document.activeElement;
-  const isNavDrop = focused.className === 'nav-drop';
-  if (isNavDrop && (e.code === 'Enter' || e.code === 'Space')) {
-    const dropExpanded = focused.getAttribute('aria-expanded') === 'true';
-    toggleAllNavSections(focused.closest('.nav-sections'));
-    focused.setAttribute('aria-expanded', dropExpanded ? 'false' : 'true');
-  }
-}
-
-function focusNavSection() {
-  document.activeElement.addEventListener('keydown', openOnKeydown);
-}
-
-/**
- * Toggles all nav sections
- * @param {Element} sections The container element
- * @param {Boolean} expanded Whether the element should be expanded or collapsed
- */
 function toggleAllNavSections(sections, expanded = false) {
   if (!sections) return;
+
   sections
-    .querySelectorAll('.nav-sections .default-content-wrapper > ul > li')
+    .querySelectorAll(
+      '.default-content-wrapper > ul > li',
+    )
     .forEach((section) => {
-      section.setAttribute('aria-expanded', expanded);
+      section.setAttribute('aria-expanded', String(expanded));
     });
 }
 
-/**
- * Toggles the entire nav
- * @param {Element} nav The container element
- * @param {Element} navSections The nav sections within the container element
- * @param {*} forceExpanded Optional param to force nav expand behavior when not null
- */
-function toggleMenu(nav, navSections, forceExpanded = null) {
-  const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
-  const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = expanded || isDesktop.matches ? '' : 'hidden';
-  nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
-  button.setAttribute(
-    'aria-label',
-    expanded ? (labels.Global?.OpenNavigation ?? 'Open navigation') : (labels.Global?.CloseNavigation ?? 'Close navigation'),
+function closeMobileSubmenus(navSections) {
+  if (!navSections) return;
+
+  navSections.querySelectorAll('.nav-drop').forEach((drop) => {
+    drop.classList.remove('active');
+    drop.setAttribute('aria-expanded', 'false');
+
+    const trigger = drop.querySelector(
+      ':scope > .nav-drop-trigger',
+    );
+
+    trigger?.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function openMobileSubmenu(navSections, selectedDrop) {
+  if (!navSections || !selectedDrop) return;
+
+  closeMobileSubmenus(navSections);
+
+  selectedDrop.classList.add('active');
+  selectedDrop.setAttribute('aria-expanded', 'true');
+
+  const trigger = selectedDrop.querySelector(
+    ':scope > .nav-drop-trigger',
   );
-  // enable nav dropdown keyboard accessibility
-  if (navSections) {
-    const navDrops = navSections.querySelectorAll('.nav-drop');
-    if (isDesktop.matches) {
-      navDrops.forEach((drop) => {
-        if (!drop.hasAttribute('tabindex')) {
-          drop.setAttribute('tabindex', 0);
-          drop.addEventListener('focus', focusNavSection);
-        }
-      });
-    } else {
-      navDrops.forEach((drop) => {
-        drop.classList.remove('active');
-        drop.removeAttribute('tabindex');
-        drop.removeEventListener('focus', focusNavSection);
-      });
-    }
+
+  trigger?.setAttribute('aria-expanded', 'true');
+}
+
+function toggleMenu(nav, navSections, forceExpanded = null) {
+  const currentlyExpanded = nav.getAttribute('aria-expanded') === 'true';
+
+  const shouldExpand = forceExpanded === null
+    ? !currentlyExpanded
+    : Boolean(forceExpanded);
+
+  nav.setAttribute(
+    'aria-expanded',
+    String(shouldExpand),
+  );
+
+  const button = nav.querySelector('.nav-hamburger button');
+
+  button?.setAttribute(
+    'aria-label',
+    shouldExpand
+      ? (labels.Global?.CloseNavigation ?? 'Close navigation')
+      : (labels.Global?.OpenNavigation ?? 'Open navigation'),
+  );
+
+  closeMobileSubmenus(navSections);
+
+  if (isDesktop.matches) {
+    toggleAllNavSections(navSections, false);
   }
 
-  // enable menu collapse on escape keypress
-  if (!expanded || isDesktop.matches) {
-    // collapse menu on escape press
-    window.addEventListener('keydown', closeOnEscape);
-    // collapse menu on focus lost
-    nav.addEventListener('focusout', closeOnFocusLost);
-  } else {
-    window.removeEventListener('keydown', closeOnEscape);
-    nav.removeEventListener('focusout', closeOnFocusLost);
+  document.body.style.overflowY = (
+    shouldExpand && !isDesktop.matches
+  ) ? 'hidden' : '';
+
+  const navWrapper = nav.closest('.nav-wrapper');
+
+  navWrapper?.classList.toggle(
+    'active',
+    shouldExpand && !isDesktop.matches,
+  );
+
+  overlay.classList.toggle(
+    'show',
+    shouldExpand && !isDesktop.matches,
+  );
+}
+
+function closeOnEscape(event) {
+  if (event.key !== 'Escape') return;
+
+  const nav = document.getElementById('nav');
+
+  if (!nav) return;
+
+  const navSections = nav.querySelector('.nav-sections');
+
+  if (!isDesktop.matches) {
+    const activeSubmenu = navSections?.querySelector('.nav-drop.active');
+
+    if (activeSubmenu) {
+      const trigger = activeSubmenu.querySelector(
+        ':scope > .nav-drop-trigger',
+      );
+
+      closeMobileSubmenus(navSections);
+
+      trigger?.focus();
+
+      return;
+    }
+
+    if (nav.getAttribute('aria-expanded') === 'true') {
+      toggleMenu(nav, navSections, false);
+
+      nav.querySelector('.nav-hamburger button')?.focus();
+    }
+
+    return;
+  }
+
+  const expandedSection = navSections?.querySelector(
+    '.nav-drop[aria-expanded="true"]',
+  );
+
+  if (expandedSection) {
+    toggleAllNavSections(navSections, false);
+
+    overlay.classList.remove('show');
+
+    expandedSection.querySelector('.nav-drop-trigger')?.focus();
   }
 }
 
-const subMenuHeader = document.createElement('div');
-subMenuHeader.classList.add('submenu-header');
-subMenuHeader.innerHTML = `<h5 class="back-link">${labels.Global?.AllCategories ?? 'All Categories'}</h5><hr />`;
+function closeOnFocusLost(event) {
+  if (!isDesktop.matches) return;
 
-/**
- * Sets up the submenu
- * @param {navSection} navSection The nav section element
- */
+  const nav = event.currentTarget;
+
+  if (nav.contains(event.relatedTarget)) return;
+
+  const navSections = nav.querySelector('.nav-sections');
+
+  toggleAllNavSections(navSections, false);
+
+  overlay.classList.remove('show');
+}
+
+function openOnKeydown(event) {
+  if (!isDesktop.matches) return;
+
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+
+  const focused = document.activeElement;
+
+  if (!focused?.classList.contains('nav-drop')) return;
+
+  event.preventDefault();
+
+  const navSections = focused.closest('.nav-sections');
+
+  const wasExpanded = focused.getAttribute('aria-expanded') === 'true';
+
+  toggleAllNavSections(navSections, false);
+
+  focused.setAttribute(
+    'aria-expanded',
+    String(!wasExpanded),
+  );
+
+  overlay.classList.toggle('show', !wasExpanded);
+}
+
+function focusNavSection(event) {
+  const section = event.currentTarget;
+
+  section.addEventListener('keydown', openOnKeydown);
+}
+
+function createSubmenuHeader() {
+  const header = document.createElement('div');
+
+  header.className = 'submenu-header';
+
+  const backButton = document.createElement('button');
+
+  backButton.type = 'button';
+  backButton.className = 'back-link';
+
+  backButton.textContent = labels.Global?.AllCategories
+    ?? 'All Categories';
+
+  header.appendChild(backButton);
+
+  const divider = document.createElement('hr');
+
+  header.appendChild(divider);
+
+  return header;
+}
 function setupSubmenu(navSection) {
-  if (navSection.querySelector('ul')) {
-    let label;
-    if (navSection.childNodes.length) {
-      [label] = navSection.childNodes;
-    }
+  const submenu = navSection.querySelector(':scope > ul');
 
-    const submenu = navSection.querySelector('ul');
-    const wrapper = document.createElement('div');
-    const header = subMenuHeader.cloneNode(true);
-    const title = document.createElement('h6');
-    title.classList.add('submenu-title');
-    title.textContent = label.textContent;
+  if (!submenu) return;
 
-    wrapper.classList.add('submenu-wrapper');
-    wrapper.appendChild(header);
-    wrapper.appendChild(title);
-    wrapper.appendChild(submenu.cloneNode(true));
+  const wrapper = document.createElement('div');
 
-    navSection.appendChild(wrapper);
-    navSection.removeChild(submenu);
-  }
+  wrapper.className = 'submenu-wrapper';
+
+  const header = createSubmenuHeader();
+
+  const title = document.createElement('h6');
+
+  title.className = 'submenu-title';
+
+  const trigger = navSection.querySelector(
+    ':scope > .nav-drop-trigger',
+  );
+
+  title.textContent = trigger?.textContent.trim() ?? '';
+
+  wrapper.appendChild(header);
+  wrapper.appendChild(title);
+  wrapper.appendChild(submenu);
+
+  navSection.appendChild(wrapper);
 }
 
-/**
- * loads and decorates the header, mainly the nav
- * @param {Element} block The header block element
- */
 export default async function decorate(block) {
-  // Render a banner at the top of the page if seller assisted buying session identified
   const sellerAssistedBuyingBanner = await renderSellerAssistedBuyingBanner();
-  if (sellerAssistedBuyingBanner && !document.querySelector('.seller-assisted-buying-banner')) {
-    document.body.insertAdjacentElement('afterbegin', sellerAssistedBuyingBanner);
+
+  if (
+    sellerAssistedBuyingBanner
+    && !document.querySelector('.seller-assisted-buying-banner')
+  ) {
+    document.body.insertAdjacentElement(
+      'afterbegin',
+      sellerAssistedBuyingBanner,
+    );
   }
 
-  // load nav as fragment
   const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
+
+  const navPath = navMeta
+    ? new URL(navMeta, window.location).pathname
+    : '/nav';
+
   const fragment = await loadFragment(navPath);
 
-  // decorate nav DOM
   block.textContent = '';
+
   const nav = document.createElement('nav');
+
   nav.id = 'nav';
-  while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
+
+  while (fragment.firstElementChild) {
+    nav.append(fragment.firstElementChild);
+  }
 
   const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
+
+  classes.forEach((name, index) => {
+    const section = nav.children[index];
+
+    section?.classList.add(`nav-${name}`);
   });
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+
+  const brandLink = navBrand?.querySelector('.button');
+
   if (brandLink) {
     brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+
+    const container = brandLink.closest('.button-container');
+
+    if (container) container.className = '';
   }
 
   const navSections = nav.querySelector('.nav-sections');
+
   if (navSections) {
     navSections
-      .querySelectorAll(':scope .default-content-wrapper > ul > li')
+      .querySelectorAll(
+        ':scope .default-content-wrapper > ul > li',
+      )
       .forEach((navSection) => {
-        if (navSection.querySelector('ul')) {
+        const submenu = navSection.querySelector(':scope > ul');
+
+        if (submenu) {
           navSection.classList.add('nav-drop');
+
           const label = navSection.querySelector(':scope > p');
 
           if (label) {
             const button = document.createElement('button');
+
             button.type = 'button';
             button.className = 'nav-drop-trigger';
+
             button.setAttribute('aria-haspopup', 'true');
             button.setAttribute('aria-expanded', 'false');
+
             button.textContent = label.textContent.trim();
 
             label.replaceWith(button);
           }
+
+          setupSubmenu(navSection);
+
+          const trigger = navSection.querySelector(
+            ':scope > .nav-drop-trigger',
+          );
+
+          const backButton = navSection.querySelector(
+            ':scope > .submenu-wrapper .back-link',
+          );
+
+          trigger?.addEventListener('click', (event) => {
+            if (isDesktop.matches) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            openMobileSubmenu(navSections, navSection);
+
+            backButton?.focus();
+          });
+
+          backButton?.addEventListener('click', (event) => {
+            if (isDesktop.matches) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            closeMobileSubmenus(navSections);
+
+            trigger?.focus();
+          });
         }
-        setupSubmenu(navSection);
-        navSection.addEventListener('click', (event) => {
-          if (event.target.tagName === 'A') return;
-          if (!isDesktop.matches) {
-            navSection.classList.toggle('active');
-          }
-        });
+
+        /* Desktop hover */
+
         navSection.addEventListener('mouseenter', () => {
-          toggleAllNavSections(navSections);
-          if (isDesktop.matches) {
-            if (!navSection.classList.contains('nav-drop')) {
-              overlay.classList.remove('show');
-              return;
-            }
-            navSection.setAttribute('aria-expanded', 'true');
-            overlay.classList.add('show');
+          if (!isDesktop.matches) return;
+
+          toggleAllNavSections(navSections, false);
+
+          if (!navSection.classList.contains('nav-drop')) {
+            overlay.classList.remove('show');
+            return;
           }
+
+          navSection.setAttribute('aria-expanded', 'true');
+
+          overlay.classList.add('show');
         });
       });
   }
 
   const navTools = nav.querySelector('.nav-tools');
+
   navTools.appendChild(createThemeToggle());
-  /** Wishlist */
+
   const wishlist = document.createRange().createContextualFragment(`
-     <div class="wishlist-wrapper nav-tools-wrapper">
-       <button type="button" class="nav-wishlist-button" aria-label="${labels.Global?.Wishlist ?? 'Wishlist'}"></button>
-       <div class="wishlist-panel nav-tools-panel"></div>
-     </div>
-   `);
+    <div class="wishlist-wrapper nav-tools-wrapper">
+      <button
+        type="button"
+        class="nav-wishlist-button"
+        aria-label="${labels.Global?.Wishlist ?? 'Wishlist'}">
+      </button>
+
+      <div class="wishlist-panel nav-tools-panel"></div>
+    </div>
+  `);
 
   navTools.append(wishlist);
 
   const wishlistButton = navTools.querySelector('.nav-wishlist-button');
 
   const wishlistMeta = getMetadata('wishlist');
-  const wishlistPath = wishlistMeta ? new URL(wishlistMeta, window.location).pathname : '/wishlist';
+
+  const wishlistPath = wishlistMeta
+    ? new URL(wishlistMeta, window.location).pathname
+    : '/wishlist';
 
   wishlistButton.addEventListener('click', () => {
     window.location.href = rootLink(wishlistPath);
   });
 
-  /** Mini Cart */
   const excludeMiniCartFromPaths = ['/checkout'];
 
   const minicart = document.createRange().createContextualFragment(`
-     <div class="minicart-wrapper nav-tools-wrapper">
-       <button type="button" class="nav-cart-button" aria-label="${labels.Global?.Cart ?? 'Cart'}" aria-haspopup="dialog" aria-expanded="false" aria-controls="minicart-panel"></button>
-       <div class="minicart-panel nav-tools-panel" id="minicart-panel"></div>
-       <div class="nav-cart-status" role="status" aria-live="polite"></div>
-     </div>
-   `);
+    <div class="minicart-wrapper nav-tools-wrapper">
+      <button
+        type="button"
+        class="nav-cart-button"
+        aria-label="${labels.Global?.Cart ?? 'Cart'}"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="minicart-panel">
+      </button>
+
+      <div
+        class="minicart-panel nav-tools-panel"
+        id="minicart-panel">
+      </div>
+
+      <div
+        class="nav-cart-status"
+        role="status"
+        aria-live="polite">
+      </div>
+    </div>
+  `);
 
   navTools.append(minicart);
 
@@ -344,70 +512,84 @@ export default async function decorate(block) {
 
   const cartButton = navTools.querySelector('.nav-cart-button');
 
-  // Kept mounted at all times so the item count change is reliably
-  // announced instead of being missed, since the visual badge is a
-  // `data-count` attribute rendered via CSS and isn't announced on its own.
   const cartStatus = navTools.querySelector('.nav-cart-status');
 
   if (excludeMiniCartFromPaths.includes(window.location.pathname)) {
     cartButton.style.display = 'none';
   }
 
-  /**
-   * Handles loading states for navigation panels with state management
-   *
-   * @param {HTMLElement} panel - The panel element to manage loading state for
-   * @param {HTMLElement} button - The button that triggers the panel
-   * @param {Function} loader - Async function to execute during loading
-   */
+  /* ==========================================
+     PANEL LOADING
+     ========================================== */
+
   async function withLoadingState(panel, button, loader) {
-    if (panel.dataset.loaded === 'true' || panel.dataset.loading === 'true') return;
+    if (
+      panel.dataset.loaded === 'true'
+      || panel.dataset.loading === 'true'
+    ) return;
 
     button.setAttribute('aria-busy', 'true');
+
     panel.dataset.loading = 'true';
 
     try {
       await loader();
+
       panel.dataset.loaded = 'true';
     } finally {
       panel.dataset.loading = 'false';
+
       button.removeAttribute('aria-busy');
 
-      // Execute pending toggle if exists
       if (panel.dataset.pendingToggle === 'true') {
-        // eslint-disable-next-line no-nested-ternary
-        const pendingState = panel.dataset.pendingState === 'true' ? true : (panel.dataset.pendingState === 'false' ? false : undefined);
+        const { pendingState } = panel.dataset;
 
-        // Clear pending flags
         panel.removeAttribute('data-pending-toggle');
         panel.removeAttribute('data-pending-state');
 
-        // Execute the pending toggle
-        const show = pendingState ?? !panel.classList.contains('nav-tools-panel--show');
+        let show;
+
+        if (pendingState === 'true') {
+          show = true;
+        } else if (pendingState === 'false') {
+          show = false;
+        } else {
+          show = !panel.classList.contains('nav-tools-panel--show');
+        }
+
         panel.classList.toggle('nav-tools-panel--show', show);
       }
     }
   }
 
   function togglePanel(panel, state) {
-    // If loading is in progress, queue the toggle action
     if (panel.dataset.loading === 'true') {
-      // Store the pending toggle action
       panel.dataset.pendingToggle = 'true';
-      panel.dataset.pendingState = state !== undefined ? state.toString() : '';
+
+      panel.dataset.pendingState = state !== undefined
+        ? String(state)
+        : '';
+
       return;
     }
 
-    const show = state ?? !panel.classList.contains('nav-tools-panel--show');
+    const show = state ?? !panel.classList.contains(
+      'nav-tools-panel--show',
+    );
+
     panel.classList.toggle('nav-tools-panel--show', show);
   }
 
-  // Lazy loading for mini cart fragment
   async function loadMiniCartFragment() {
     await withLoadingState(minicartPanel, cartButton, async () => {
       const miniCartMeta = getMetadata('mini-cart');
-      const miniCartPath = miniCartMeta ? new URL(miniCartMeta, window.location).pathname : '/mini-cart';
+
+      const miniCartPath = miniCartMeta
+        ? new URL(miniCartMeta, window.location).pathname
+        : '/mini-cart';
+
       const miniCartFragment = await loadFragment(miniCartPath);
+
       minicartPanel.append(miniCartFragment.firstElementChild);
     });
   }
@@ -415,20 +597,30 @@ export default async function decorate(block) {
   async function toggleMiniCart(state) {
     if (state) {
       await loadMiniCartFragment();
-      const { publishShoppingCartViewEvent } = await import('@dropins/storefront-cart/api.js');
+
+      const { publishShoppingCartViewEvent } = await import(
+        '@dropins/storefront-cart/api.js'
+      );
+
       publishShoppingCartViewEvent();
     }
 
     togglePanel(minicartPanel, state);
+
     cartButton.setAttribute(
       'aria-expanded',
-      minicartPanel.classList.contains('nav-tools-panel--show') ? 'true' : 'false',
+      minicartPanel.classList.contains('nav-tools-panel--show')
+        ? 'true'
+        : 'false',
     );
   }
 
-  cartButton.addEventListener('click', () => toggleMiniCart(!minicartPanel.classList.contains('nav-tools-panel--show')));
+  cartButton.addEventListener('click', () => {
+    toggleMiniCart(
+      !minicartPanel.classList.contains('nav-tools-panel--show'),
+    );
+  });
 
-  // Cart Item Counter
   let previousCartQuantity;
 
   events.on('cart/data', (data) => {
@@ -443,39 +635,70 @@ export default async function decorate(block) {
     cartButton.setAttribute(
       'aria-label',
       totalQuantity === 1
-        ? (labels.Global?.CartWithItem?.replace('{count}', totalQuantity)
-          ?? `Cart with ${totalQuantity} item`)
-        : (labels.Global?.CartWithItems?.replace('{count}', totalQuantity)
-          ?? `Cart with ${totalQuantity} items`),
+        ? (
+          labels.Global?.CartWithItem?.replace(
+            '{count}',
+            totalQuantity,
+          ) ?? `Cart with ${totalQuantity} item`
+        )
+        : (
+          labels.Global?.CartWithItems?.replace(
+            '{count}',
+            totalQuantity,
+          ) ?? `Cart with ${totalQuantity} items`
+        ),
     );
 
-    // Skip the announcement for the initial value on page load so screen
-    // reader users aren't told about the cart contents before they've
-    // interacted with it; only announce actual changes.
-    if (previousCartQuantity !== undefined && previousCartQuantity !== totalQuantity) {
+    if (
+      previousCartQuantity !== undefined
+      && previousCartQuantity !== totalQuantity
+    ) {
       if (totalQuantity) {
         cartStatus.textContent = totalQuantity === 1
-          ? (labels.Global?.CartUpdatedWithItem?.replace('{count}', totalQuantity)
-            ?? `Cart updated, ${totalQuantity} item in cart`)
-          : (labels.Global?.CartUpdatedWithItems?.replace('{count}', totalQuantity)
-            ?? `Cart updated, ${totalQuantity} items in cart`);
+          ? (
+            labels.Global?.CartUpdatedWithItem?.replace(
+              '{count}',
+              totalQuantity,
+            ) ?? `Cart updated, ${totalQuantity} item in cart`
+          )
+          : (
+            labels.Global?.CartUpdatedWithItems?.replace(
+              '{count}',
+              totalQuantity,
+            ) ?? `Cart updated, ${totalQuantity} items in cart`
+          );
       } else {
-        cartStatus.textContent = labels.Global?.CartUpdatedEmpty ?? 'Cart updated, cart is empty';
+        cartStatus.textContent = labels.Global?.CartUpdatedEmpty
+          ?? 'Cart updated, cart is empty';
       }
     }
 
     previousCartQuantity = totalQuantity;
   }, { eager: true });
 
-  /** Search */
   const searchFragment = document.createRange().createContextualFragment(`
-  <div class="search-wrapper nav-tools-wrapper">
-    <button type="button" class="nav-search-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-panel">${labels.Global?.Search ?? 'Search'}</button>
-    <div class="nav-search-input nav-search-panel nav-tools-panel" id="search-panel">
-      <form id="search-bar-form"></form>
-      <div class="search-bar-result" style="display: none;"></div>
+    <div class="search-wrapper nav-tools-wrapper">
+      <button
+        type="button"
+        class="nav-search-button"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="search-panel">
+        ${labels.Global?.Search ?? 'Search'}
+      </button>
+
+      <div
+        class="nav-search-input nav-search-panel nav-tools-panel"
+        id="search-panel">
+
+        <form id="search-bar-form"></form>
+
+        <div
+          class="search-bar-result"
+          style="display: none;">
+        </div>
+      </div>
     </div>
-  </div>
   `);
 
   navTools.append(searchFragment);
@@ -492,7 +715,6 @@ export default async function decorate(block) {
       await withLoadingState(searchPanel, searchButton, async () => {
         await import('../../scripts/initializers/search.js');
 
-        // Load search components in parallel
         const [
           { search },
           { render },
@@ -509,15 +731,28 @@ export default async function decorate(block) {
         render.render(SearchResults, {
           skeletonCount: pageSize,
           scope: 'popover',
-          routeProduct: ({ urlKey, sku }) => getProductLink(urlKey, sku),
+
+          routeProduct: ({ urlKey, sku }) => getProductLink(
+            urlKey,
+            sku,
+          ),
+
           onSearchResult: (results) => {
-            searchResult.style.display = results.length > 0 ? 'block' : 'none';
+            searchResult.style.display = results.length > 0
+              ? 'block'
+              : 'none';
           },
+
           slots: {
             ProductImage: (ctx) => {
               const { product, defaultImageProps } = ctx;
+
               const anchorWrapper = document.createElement('a');
-              anchorWrapper.href = getProductLink(product.urlKey, product.sku);
+
+              anchorWrapper.href = getProductLink(
+                product.urlKey,
+                product.sku,
+              );
 
               tryRenderAemAssetsImage(ctx, {
                 alias: product.sku,
@@ -529,8 +764,8 @@ export default async function decorate(block) {
                 },
               });
             },
+
             Footer: async (ctx) => {
-              // View all results button
               const viewAllResultsWrapper = document.createElement('div');
 
               const viewAllResultsButton = await UI.render(Button, {
@@ -544,39 +779,47 @@ export default async function decorate(block) {
               ctx.onChange((next) => {
                 viewAllResultsButton?.setProps((prev) => ({
                   ...prev,
-                  href: `${rootLink('/search')}?q=${encodeURIComponent(next.variables?.phrase || '')}`,
+                  href: `${rootLink('/search')}?q=${encodeURIComponent(
+                    next.variables?.phrase || '',
+                  )}`,
                 }));
               });
             },
           },
         })(searchResult);
 
-        searchForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const query = e.target.search.value;
+        searchForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          const query = event.target.search.value;
+
           if (query.length) {
-            window.location.href = `${rootLink('/search')}?q=${encodeURIComponent(query)}`;
+            window.location.href = `${rootLink('/search')}?q=${encodeURIComponent(
+              query,
+            )}`;
           }
         });
 
         UI.render(Input, {
           name: 'search',
           placeholder: labels.Global?.Search,
+
           onValue: (phrase) => {
             if (!phrase) {
               search(null, { scope: 'popover' });
               return;
             }
 
-            if (phrase.length < 3) {
-              return;
-            }
+            if (phrase.length < 3) return;
 
             search({
               phrase,
               pageSize,
               filter: [
-                { attribute: 'visibility', in: ['Search', 'Catalog, Search'] },
+                {
+                  attribute: 'visibility',
+                  in: ['Search', 'Catalog, Search'],
+                },
               ],
             }, { scope: 'popover' });
           },
@@ -585,36 +828,60 @@ export default async function decorate(block) {
     }
 
     togglePanel(searchPanel, state);
+
     searchButton.setAttribute(
       'aria-expanded',
-      searchPanel.classList.contains('nav-tools-panel--show') ? 'true' : 'false',
+      searchPanel.classList.contains('nav-tools-panel--show')
+        ? 'true'
+        : 'false',
     );
-    if (state) searchForm?.querySelector('input')?.focus();
+
+    if (state) {
+      searchForm.querySelector('input')?.focus();
+    }
   }
 
-  searchButton.addEventListener('click', () => toggleSearch(!searchPanel.classList.contains('nav-tools-panel--show')));
+  searchButton.addEventListener('click', () => {
+    toggleSearch(
+      !searchPanel.classList.contains('nav-tools-panel--show'),
+    );
 
-  navTools.querySelector('.nav-search-button').addEventListener('click', () => {
     if (isDesktop.matches) {
-      toggleAllNavSections(navSections);
+      toggleAllNavSections(navSections, false);
       overlay.classList.remove('show');
     }
   });
 
-  /** Auth Dropdown */
   const authFrag = document.createRange().createContextualFragment(`
     <div class="dropdown-wrapper nav-tools-wrapper">
-      <button type="button" class="nav-dropdown-button"
-        aria-haspopup="dialog" aria-expanded="false" aria-controls="login-modal">
+      <button
+        type="button"
+        class="nav-dropdown-button"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="login-modal">
       </button>
+
       <div class="nav-auth-menu-panel nav-tools-panel">
         <div id="auth-dropin-container"></div>
-        <ul class="authenticated-user-menu" style="display: none;">
-          <li><a href="${rootLink(CUSTOMER_ACCOUNT_PATH)}">My Account</a></li>
-          <li><button type="button">Logout</button></li>
+
+        <ul
+          class="authenticated-user-menu"
+          style="display: none;">
+
+          <li>
+            <a href="${rootLink(CUSTOMER_ACCOUNT_PATH)}">
+              My Account
+            </a>
+          </li>
+
+          <li>
+            <button type="button">Logout</button>
+          </li>
         </ul>
       </div>
-    </div>`);
+    </div>
+  `);
 
   navTools.append(authFrag);
 
@@ -622,35 +889,52 @@ export default async function decorate(block) {
   const authButton = navTools.querySelector('.nav-dropdown-button');
   const authDropinContainer = navTools.querySelector('#auth-dropin-container');
   const authMenuList = navTools.querySelector('.authenticated-user-menu');
-  const authLogoutButton = navTools.querySelector('.authenticated-user-menu > li > button');
+  const authLogoutButton = navTools.querySelector(
+    '.authenticated-user-menu > li > button',
+  );
 
-  // Reflect auth state and react to future changes (login/logout without a page reload).
   events.on('authenticated', (isAuthenticated) => {
     if (isAuthenticated) {
       authMenuList.style.display = 'block';
       authDropinContainer.style.display = 'none';
-      authButton.textContent = `Hi, ${getCookie('auth_dropin_firstname')}`;
+
+      authButton.textContent = `Hi, ${getCookie(
+        'auth_dropin_firstname',
+      )}`;
     } else {
       authMenuList.style.display = 'none';
       authDropinContainer.style.display = 'block';
+
       authButton.innerHTML = `
-        <svg width="25" height="25" viewBox="0 0 24 24" aria-label="My Account">
-          <g fill="none" stroke="#000000" stroke-width="1.5">
+        <svg
+          width="25"
+          height="25"
+          viewBox="0 0 24 24"
+          aria-label="My Account">
+
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5">
+
             <circle cx="12" cy="6" r="4"></circle>
+
             <path d="M20 17.5c0 2.485 0 4.5-8 4.5s-8-2.015-8-4.5S7.582 13 12 13s8 2.015 8 4.5Z"></path>
           </g>
-        </svg>`;
+        </svg>
+      `;
     }
   }, { eager: true });
 
-  // Prevent panel clicks from bubbling to the document close-handler.
-  authPanel.addEventListener('click', (e) => e.stopPropagation());
+  authPanel.addEventListener('click', (event) => {
+    event.stopPropagation();
+  });
 
-  // Lazy-load the SignIn dropin once, only when needed (unauthenticated users opening the panel).
   async function loadAuthPanel() {
     await withLoadingState(authPanel, authButton, async () => {
       if (!events.lastPayload('authenticated')) {
         const { initSignIn } = await import('./renderAuth.js');
+
         await initSignIn(authDropinContainer);
       }
     });
@@ -660,124 +944,228 @@ export default async function decorate(block) {
 
   async function toggleAuthPanel(state) {
     authPanelRequestId += 1;
+
     const requestId = authPanelRequestId;
-    if (state) await loadAuthPanel();
-    // A newer request (e.g. a click-outside close) landed while we were awaiting the
-    // lazy auth module load — don't clobber it by re-asserting our now-stale state.
+
+    if (state) {
+      await loadAuthPanel();
+    }
+
     if (requestId !== authPanelRequestId) return;
+
     togglePanel(authPanel, state);
-    authButton.setAttribute('aria-expanded', authPanel.classList.contains('nav-tools-panel--show') ? 'true' : 'false');
+
+    authButton.setAttribute(
+      'aria-expanded',
+      authPanel.classList.contains('nav-tools-panel--show')
+        ? 'true'
+        : 'false',
+    );
+
     if (state) authPanel.focus();
   }
 
-  authButton.addEventListener('click', () => toggleAuthPanel(!authPanel.classList.contains('nav-tools-panel--show')));
+  authButton.addEventListener('click', () => {
+    toggleAuthPanel(
+      !authPanel.classList.contains('nav-tools-panel--show'),
+    );
+  });
 
   authLogoutButton.addEventListener('click', async () => {
-    const { revokeCustomerToken } = await import('@dropins/storefront-auth/api.js');
+    const { revokeCustomerToken } = await import(
+      '@dropins/storefront-auth/api.js'
+    );
+
     await revokeCustomerToken();
+
     const logoutRedirects = {
       '/checkout': rootLink('/cart'),
       '/customer': rootLink(CUSTOMER_LOGIN_PATH),
       '/order-details': rootLink('/'),
     };
-    const redirected = Object.entries(logoutRedirects).some(([path, dest]) => {
-      if (window.location.pathname.includes(path)) {
-        window.location.href = dest;
-        return true;
-      }
-      return false;
-    });
-    if (!redirected) window.location.reload();
+
+    const redirected = Object.entries(logoutRedirects).some(
+      ([pathname, destination]) => {
+        if (window.location.pathname.includes(pathname)) {
+          window.location.href = destination;
+          return true;
+        }
+
+        return false;
+      },
+    );
+
+    if (!redirected) {
+      window.location.reload();
+    }
   });
 
-  // Mobile nav — convert the Account link to open the auth modal lazily.
   if (navSections) {
     const accountLi = Array.from(
-      navSections.querySelectorAll('.default-content-wrapper > ul > li'),
+      navSections.querySelectorAll(
+        '.default-content-wrapper > ul > li',
+      ),
     ).find((li) => li.textContent.includes('Account'));
+
     if (accountLi) {
-      const subItems = accountLi.querySelectorAll('ul > li');
+      const subItems = accountLi.querySelectorAll(
+        '.submenu-wrapper ul > li',
+      );
+
       const authLink = subItems[subItems.length - 1];
+
       if (authLink) {
         authLink.classList.add('authCombineNavElement');
-        authLink.innerHTML = `<button type="button">${authLink.textContent}</button>`;
-        authLink.addEventListener('click', async (e) => {
-          e.preventDefault();
-          e.stopPropagation();
+
+        const label = authLink.textContent.trim();
+
+        authLink.replaceChildren();
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.textContent = label;
+
+        authLink.appendChild(button);
+
+        button.addEventListener('click', async (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
           if (events.lastPayload('authenticated')) {
             window.location.href = rootLink(CUSTOMER_ACCOUNT_PATH);
             return;
           }
+
           const { openAuthModal } = await import('./renderAuth.js');
+
           openAuthModal(accountLi);
-          if (!isDesktop.matches) toggleMenu(nav, navSections, false);
+
+          if (!isDesktop.matches) {
+            toggleMenu(nav, navSections, false);
+          }
         });
       }
     }
   }
 
-  // Close panels when clicking outside
-  document.addEventListener('click', (e) => {
-    // Check if undo is enabled for mini cart
+  document.addEventListener('click', (event) => {
     const miniCartElement = document.querySelector(
       '[data-block-name="commerce-mini-cart"]',
     );
-    const undoEnabled = miniCartElement
-      && (miniCartElement.textContent?.includes('undo-remove-item')
-        || miniCartElement.innerHTML?.includes('undo-remove-item'));
 
-    // For mini cart: if undo is enabled, be more restrictive about when to close
+    const undoEnabled = miniCartElement
+      && (
+        miniCartElement.textContent?.includes('undo-remove-item')
+        || miniCartElement.innerHTML?.includes('undo-remove-item')
+      );
+
     const shouldCloseMiniCart = undoEnabled
-      ? !minicartPanel.contains(e.target)
-      && !cartButton.contains(e.target)
-      && !e.target.closest('header')
-      : !minicartPanel.contains(e.target) && !cartButton.contains(e.target);
+      ? (
+        !minicartPanel.contains(event.target)
+        && !cartButton.contains(event.target)
+        && !event.target.closest('header')
+      )
+      : (
+        !minicartPanel.contains(event.target)
+        && !cartButton.contains(event.target)
+      );
 
     if (shouldCloseMiniCart) {
       toggleMiniCart(false);
     }
 
-    if (!searchPanel.contains(e.target) && !searchButton.contains(e.target)) {
+    if (
+      !searchPanel.contains(event.target)
+      && !searchButton.contains(event.target)
+    ) {
       toggleSearch(false);
     }
 
-    if (!authPanel.contains(e.target) && !authButton.contains(e.target)) {
+    if (
+      !authPanel.contains(event.target)
+      && !authButton.contains(event.target)
+    ) {
       toggleAuthPanel(false);
     }
   });
 
   const navWrapper = document.createElement('div');
+
   navWrapper.className = 'nav-wrapper';
+
   navWrapper.append(nav);
+
   block.append(navWrapper);
 
-  navWrapper.addEventListener('mouseout', (e) => {
-    if (isDesktop.matches && !nav.contains(e.relatedTarget)) {
-      toggleAllNavSections(navSections);
+  navWrapper.addEventListener('mouseout', (event) => {
+    if (
+      isDesktop.matches
+      && !nav.contains(event.relatedTarget)
+    ) {
+      toggleAllNavSections(navSections, false);
+
       overlay.classList.remove('show');
     }
   });
 
-  window.addEventListener('resize', () => {
-    navWrapper.classList.remove('active');
-    overlay.classList.remove('show');
-    toggleMenu(nav, navSections, false);
-  });
-
-  // hamburger for mobile
   const hamburger = document.createElement('div');
+
   hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="${labels.Global?.OpenNavigation ?? 'Open navigation'}">
+
+  hamburger.innerHTML = `
+    <button
+      type="button"
+      aria-controls="nav"
+      aria-label="${labels.Global?.OpenNavigation ?? 'Open navigation'}">
+
       <span class="nav-hamburger-icon"></span>
-    </button>`;
+    </button>
+  `;
+
   hamburger.addEventListener('click', () => {
-    navWrapper.classList.toggle('active');
-    overlay.classList.toggle('show');
     toggleMenu(nav, navSections);
   });
+
   nav.prepend(hamburger);
+
   nav.setAttribute('aria-expanded', 'false');
-  // prevent mobile nav behavior on window resize
-  toggleMenu(nav, navSections, isDesktop.matches);
-  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
+
+  /* ==========================================
+     RESPONSIVE STATE
+     ========================================== */
+
+  function resetNavigation() {
+    closeMobileSubmenus(navSections);
+
+    toggleAllNavSections(navSections, false);
+
+    nav.setAttribute('aria-expanded', 'false');
+
+    navWrapper.classList.remove('active');
+
+    overlay.classList.remove('show');
+
+    document.body.style.overflowY = '';
+  }
+
+  window.addEventListener('resize', () => {
+    if (isDesktop.matches) {
+      resetNavigation();
+    }
+  });
+
+  isDesktop.addEventListener('change', resetNavigation);
+
+  window.addEventListener('keydown', closeOnEscape);
+
+  nav.addEventListener('focusout', closeOnFocusLost);
+
+  if (navSections) {
+    navSections.querySelectorAll('.nav-drop').forEach((drop) => {
+      drop.setAttribute('tabindex', '0');
+
+      drop.addEventListener('focus', focusNavSection);
+    });
+  }
 }
