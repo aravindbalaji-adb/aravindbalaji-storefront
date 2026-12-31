@@ -14,7 +14,7 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
+  padding: 40px 24px;   
   min-height: 300px;
 }
 
@@ -22,7 +22,7 @@
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  color: var(--surface);
+  color: var(--color-light);
 }
 
 .hero picture {
