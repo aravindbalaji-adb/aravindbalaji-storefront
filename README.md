@@ -1,3 +1,19 @@
+Live URL: https://main--aravindbalaji-storefront--aravindbalaji-adb.aem.live/
+
+# Trend Store
+
+An e-commerce storefront built using Adobe Commerce and AEM Edge Delivery Services (EDS).
+
+## Features
+
+- Built an e-commerce storefront using Adobe Commerce and AEM Edge Delivery Services.
+- Integrated Product and Cart drop-ins.
+- Customized the cart with a free-shipping message for orders over $50.
+- Implemented a product image hover magnifier.
+- Customized the design system with light/dark themes and responsive layouts.
+- Optimized the UI for accessibility, performance, SEO, and Lighthouse.
+
+
 # Edge Delivery Services + Adobe Commerce Boilerplate
 
 This project boilerplate is for Edge Delivery Services projects that integrate with Adobe Commerce.
@@ -122,3 +138,7 @@ Boilerplate's consent gate does not automatically integrate with Adobe Commerce 
 Major changes to this boilerplate are described and documented as part of pull requests and tracked via the `changelog` tag. This log documents changes to the canonical starting point — not upgrades that forked implementations must apply. Review it if you are considering pulling specific upstream changes into your fork:
 
 <https://github.com/hlxsites/aem-boilerplate-commerce/issues?q=label%3Achangelog+is%3Aclosed>
+
+
+
+
