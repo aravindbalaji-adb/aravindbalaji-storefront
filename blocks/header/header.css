@@ -942,6 +942,7 @@ header nav[aria-expanded='true'] .nav-sections {
     line-height: 1.1;
   }
 }
+
  @media only screen and (min-width: 900px) {
   header .nav-wrapper {
     position: relative;
