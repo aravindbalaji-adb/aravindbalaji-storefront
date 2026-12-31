@@ -1184,7 +1184,6 @@ header nav[aria-expanded='true'] .nav-sections {
       "hamburger brand" auto
       "tools tools" auto
       / 44px minmax(0, 1fr);
-
     gap: var(--spacing-small);
     height: auto;
     padding: var(--spacing-small);
