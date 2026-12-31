@@ -924,11 +924,8 @@ header nav[aria-expanded='true'] .nav-sections {
       "hamburger brand" auto
       "tools tools" auto
       / var(--nav-control-size) minmax(0, 1fr);
-
     align-items: center;
-    column-gap: var(--spacing-small);
-    row-gap: var(--spacing-small);
-
+    gap: var(--spacing-small) var(--spacing-small);
     width: 100%;
     height: auto;
     min-height: 0;
@@ -951,7 +948,6 @@ header nav[aria-expanded='true'] .nav-sections {
     align-items: center;
     justify-content: space-evenly;
     gap: var(--spacing-xsmall);
-
     width: 100%;
     height: auto;
     min-width: 0;
@@ -973,6 +969,7 @@ header nav[aria-expanded='true'] .nav-sections {
     margin-bottom: 2rem;
   }
 }
+
  @media only screen and (min-width: 900px) {
   header .nav-wrapper {
     position: relative;
